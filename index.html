@@ -331,7 +331,11 @@ img { display: block; }
 .pub .big { display: flex; flex-direction: column; justify-content: center; padding: 1.75rem; background: var(--accent-soft); }
 .pub .big .num { color: var(--accent); font-size: clamp(3rem, 8vw, 4.2rem); }
 .pub .txt { padding: 1.75rem; }
-.pub .ref { margin-top: 0.8rem; color: var(--muted); }
+.pub .txt { min-width: 0; }
+.pub .doi { display: block; margin-top: 0.3rem; white-space: nowrap; font-size: clamp(0.6rem, 3.1vw, 0.95rem); overflow-x: auto; scrollbar-width: none; }
+@media (max-width: 700px) { .pub .txt { padding: 1.25rem; } .pub .big { padding: 1.25rem; } }
+.pub .ref { margin-top: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.pub h3 { overflow-wrap: anywhere; }
 .pub .ref em { color: var(--ink); }
 .pub .desc { margin-top: 0.8rem; max-width: 60ch; }
 .pub .tools { margin-top: 1.1rem; }
@@ -601,7 +605,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
         <div class="txt">
           <span class="date mono" style="display:inline-block;margin-bottom:0.9rem">Corrections under review</span>
           <h3>Real-World Implementation of KDIGO Blood-Pressure Targets and Cardiorenal Pharmacotherapy Across Chronic Kidney Disease Stages: A Prospective Cross-Sectional Audit</h3>
-          <p class="ref">Original version: Acharya P, et al. <em>Indian Journal of Health Care, Medical &amp; Pharmacy Practice.</em> 2026;7(3-4):55-70<br>DOI 10.59551/IJHMP/25832069/2026.7.3/4.107</p>
+          <p class="ref">Original version: Acharya P, et al. <em>Indian Journal of Health Care, Medical &amp; Pharmacy Practice.</em> 2026;7(3-4):55-70<span class="doi">DOI 10.59551/IJHMP/25832069/2026.7.3/4.107</span></p>
           <p class="desc">A single-centre, prospective audit of 130 adults with CKD (88 not on dialysis, 42 on dialysis), admitted January to July 2025. It compared blood-pressure target attainment and cardiorenal drug therapy with KDIGO targets, and I analyzed the data in Python and Excel. Corrections to the paper are under review, and it is being considered for resubmission and republication.</p>
           <div class="tools"><span class="pill">Python</span><span class="pill">Excel</span><a class="btn" href="https://ijhmp.com/ViewAbstract/14067/real-world-implementation-of-kdigo-blood-pressure-targets-and-cardiorenal-pharmacotherapy-across-chronic-kidney-disease-stages-a-prospective-cross-sectional-audit" target="_blank" rel="noopener">Read the original abstract <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
         </div>
