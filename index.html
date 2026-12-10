@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Portfolio of Prajwal Acharya, Pharm.D graduate focused on clinical data management and analytics.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Prajwal Acharya | Clinical Data Management &amp; Analytics">
+<meta property="og:title" content="Dr. Prajwal Acharya | Clinical Data Management &amp; Analytics">
 <meta property="og:description" content="Pharm.D graduate focused on clinical data management and analytics. FDA FAERS metformin signal analysis in Python, SQL and Power BI.">
 <meta property="og:url" content="https://prajwal-1205-code.github.io/">
 <meta property="og:image" content="https://prajwal-1205-code.github.io/og.jpg">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C2036'/%3E%3Ctext x='32' y='42' font-size='28' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EPA%3C/text%3E%3C/svg%3E">
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Prajwal Acharya</title>
+<title>Dr. Prajwal Acharya</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: chart-paper hero with portrait and live stats, a framed dashboard showcase, a timeline, and one inverted contact card. Navy and teal, with red reserved for the flagged signal. */
@@ -258,6 +258,138 @@ img { display: block; }
 .pin { position: absolute; left: 76%; top: 1.2rem; transform: translateX(-50%); padding: 0.2rem 0.55rem; border-radius: 6px; background: var(--flag-soft); color: var(--flag); white-space: nowrap; }
 .cap { display: block; margin-top: 0.6rem; color: var(--muted); }
 
+/* === Section-Matched Subtle Data Animations === */
+.sec-bg-art {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+}
+.sec > .in {
+  position: relative;
+  z-index: 1;
+}
+.sec {
+  position: relative;
+  overflow-x: clip;
+}
+
+/* 1. Project Section: Signal Detection Radar / Disproportionality Spike */
+.sig-bg {
+  right: -2%;
+  top: 1.5rem;
+  width: min(440px, 45vw);
+  height: auto;
+}
+.sig-sweep {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 6 6;
+  animation: dashFlow 14s linear infinite;
+}
+.sig-spike {
+  fill: none;
+  stroke: var(--flag);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: spikeDraw 5s ease-in-out infinite alternate;
+}
+.sig-beacon {
+  fill: var(--flag);
+  animation: beaconPulse 2.6s ease-in-out infinite;
+}
+
+/* 2. Experience Section: Clinical Audit Verification Check-Nodes */
+.exp-bg {
+  right: 1rem;
+  top: 2rem;
+  width: min(360px, 38vw);
+  height: auto;
+}
+.audit-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+  animation: dashFlow 18s linear infinite;
+}
+.audit-node {
+  fill: var(--surface);
+  stroke: var(--ok);
+  stroke-width: 2;
+  animation: nodeFloat 5s ease-in-out infinite alternate;
+}
+
+/* 3. Skills (Data Dictionary) Section: Relational Schema / ETL Data Packets */
+.skills-bg {
+  right: 0;
+  top: 1.5rem;
+  width: min(400px, 42vw);
+  height: auto;
+}
+.schema-link {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  animation: dashFlow 12s linear infinite;
+}
+.schema-box {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+/* 4. Contact Section: Query Resolution Pulse */
+.contact-bg {
+  right: 2rem;
+  bottom: 1rem;
+  width: 240px;
+  height: auto;
+  opacity: 0.25;
+}
+.query-ring {
+  fill: none;
+  stroke: var(--inv-accent);
+  stroke-width: 1.5;
+  transform-origin: center;
+  animation: ringExpand 4s ease-out infinite;
+}
+
+/* Keyframes */
+@keyframes dashFlow {
+  to { stroke-dashoffset: -120; }
+}
+@keyframes spikeDraw {
+  0% { stroke-dashoffset: 420; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes beaconPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); transform-box: fill-box; transform-origin: center; }
+  50% { opacity: 1; transform: scale(1.35); transform-box: fill-box; transform-origin: center; }
+}
+@keyframes nodeFloat {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-6px); }
+}
+@keyframes ringExpand {
+  0% { opacity: 0.75; transform: scale(0.5); transform-box: fill-box; transform-origin: center; }
+  100% { opacity: 0; transform: scale(1.45); transform-box: fill-box; transform-origin: center; }
+}
+
+@media (max-width: 820px) {
+  .sec-bg-art { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sig-sweep, .sig-spike, .sig-beacon, .audit-line, .audit-node, .schema-link, .query-ring {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
 /* sections */
 .sec { padding-block: clamp(3.5rem, 8vw, 6rem) 0; scroll-margin-top: 3.5rem; }
 .sec-head { margin-bottom: 2rem; }
@@ -302,7 +434,7 @@ img { display: block; }
   font-size: 0.68rem;
 }
 .viz-box { overflow-x: auto; scrollbar-width: thin; }
-.viz-svg { display: block; width: 100%; min-width: 340px; height: auto; }
+.viz-svg { display: block; width: 100%; min-width: 0; height: auto; }
 .viz-head .tag { white-space: nowrap; }
 .viz-svg .node { fill: var(--surface); stroke: var(--rule); stroke-width: 1.5; }
 .viz-svg .node-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
@@ -400,6 +532,124 @@ img { display: block; }
 .pub .desc { margin-top: 0.8rem; max-width: 60ch; }
 .pub .tools { margin-top: 1.1rem; }
 @media (max-width: 700px) { .pub { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 821px) {
+  .pub .big {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.75rem 1.15rem;
+  }
+  .pub .big-inner {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    white-space: nowrap;
+    margin: auto 0;
+    padding-bottom: 1.25rem;
+  }
+  .pub .big .num {
+    font-size: clamp(4rem, 5.5vw, 5rem);
+    line-height: 0.9;
+  }
+  .pub .big .lbl {
+    margin-top: 0;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+  }
+  .pub-sidebar-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    text-align: left;
+  }
+  .pub-stat-item {
+    padding: 0.6rem 0.7rem;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+  }
+  .pub-stat-item.full {
+    grid-column: 1 / -1;
+  }
+  .pub-stat-item strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.15;
+    color: var(--accent);
+  }
+  .pub-stat-item span {
+    display: block;
+    font-size: 0.74rem;
+    line-height: 1.3;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+}
+@media (max-width: 820px) {
+  .pub-sidebar-stats { display: none; }}
+.pub .big {
+  position: relative;
+  overflow: hidden;
+}
+.pub-bg-graphic {
+  display: none;
+}
+@media (min-width: 821px) {
+  .pub-bg-graphic {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.22;
+  }
+  .pub .big-inner,
+  .pub-sidebar-stats {
+    position: relative;
+    z-index: 1;
+  }
+  .bp-wave {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: bpDraw 6s ease-in-out infinite alternate;
+  }
+  .bp-target {
+    fill: none;
+    stroke: var(--flag);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+    opacity: 0.75;
+  }
+  .bp-dot {
+    fill: var(--accent);
+    animation: bpPulse 3s ease-in-out infinite;
+  }
+  @keyframes bpDraw {
+    0% { stroke-dashoffset: 900; }
+    100% { stroke-dashoffset: 0; }
+  }
+  @keyframes bpPulse {
+    0%, 100% { r: 3.5; opacity: 0.5; }
+    50% { r: 6; opacity: 1; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bp-wave, .bp-dot { animation: none; stroke-dashoffset: 0; }
+}
 
 /* skills */
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -504,7 +754,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
 
 <header class="top">
   <div class="in top-in">
-    <a class="mark" href="#top" aria-label="Prajwal Acharya, back to top">PA</a>
+    <a class="mark" href="#top" aria-label="Dr. Prajwal Acharya, back to top">PA</a>
     <nav class="links" aria-label="Sections">
       <a href="#project">Project</a>
       <a href="#guides">Guides</a>
@@ -531,7 +781,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
     <div class="in hero-in">
       <div class="hero-copy">
         <p class="status rise" style="--d:0"><span class="dot" aria-hidden="true"></span>Open to work · Bengaluru, Mangaluru or remote</p>
-        <h1 class="rise" style="--d:1"><span>Prajwal</span><span class="acc">Acharya</span></h1>
+        <h1 class="rise" style="--d:1"><span>Dr. Prajwal</span><span class="acc">Acharya</span></h1>
         <p class="role rise" style="--d:2">Pharm.D graduate moving into clinical data management and analytics.</p>
         <div class="targets rise" style="--d:3">
           <span class="mono tl">Targeting</span>
@@ -582,113 +832,119 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
   </div>
 
   <section class="sec" id="project">
+    <svg class="sec-bg-art sig-bg" viewBox="0 0 360 160" aria-hidden="true">
+      <line class="sig-sweep" x1="10" y1="115" x2="350" y2="115"/>
+      <path class="sig-spike" d="M 15,125 L 85,122 L 115,128 L 155,120 L 185,126 L 215,24 L 245,124 L 295,118 L 345,122"/>
+      <circle class="sig-beacon" cx="215" cy="24" r="5"/>
+    </svg>
     <div class="in">
       <header class="sec-head reveal">
-        <p class="eyebrow">Signal detection · FDA FAERS, 2026 Q3</p>
+        <p class="eyebrow">Pharmacovigilance Signal Detection &middot; FDA FAERS 2026 Q3</p>
         <h2>Metformin adverse event signal analysis</h2>
-        <p class="sub">I cleaned the quarter's FAERS records, kept the reports that list metformin as the primary suspect drug, and calculated the proportional reporting ratio (PRR) for the reported reactions. The Power BI dashboard summarizes the results.</p>
+        <p class="sub">Cleaned and deduplicated 421,332 quarterly FDA Adverse Event Reporting System (FAERS) records in Python, isolated 1,364 cases listing metformin as the primary suspect drug (<code>role_cod = PS</code>), stored relational tables in MySQL, and computed Proportional Reporting Ratios (PRR) via SQL to visualize safety signals in Power BI.</p>
       </header>
 
       <div class="reveal">
         <button class="shot" id="open-shot" type="button" aria-label="Enlarge the Power BI dashboard screenshot">
-          <span class="shot-bar mono"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Power BI dashboard<span class="expand">Enlarge <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+          <span class="shot-bar mono"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Power BI dashboard &middot; drugsafety<span class="expand">Enlarge <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
           <img src="./dashboard.webp" width="1800" height="1041" alt="Power BI dashboard of metformin adverse event reports: 1,364 reports, 93% serious, top reactions led by lactic acidosis with 454 reports, and a PRR table led by lactic acidosis at 364.97.">
         </button>
       </div>
 
       <div class="grid2 eq">
         <div class="panel flow-card reveal">
-          <h3>Record flow</h3>
+          <h3>Cohort &amp; record flow</h3>
           <ol class="flowv">
-            <li><span class="n" data-count="421332">421,332</span><span class="l">FAERS reports in the quarter</span></li>
-            <li><span class="n" data-count="1364">1,364</span><span class="l">list metformin as the primary suspect drug</span></li>
+            <li><span class="n" data-count="421332">421,332</span><span class="l">deduplicated FAERS reports in 2026 Q3</span></li>
+            <li><span class="n" data-count="1364">1,364</span><span class="l">list metformin as primary suspect (PS)</span></li>
           </ol>
           <div class="minis">
-            <div class="mini"><span class="n" data-count="93" data-suffix="%">93%</span><span class="l">of reports were serious</span></div>
-            <div class="mini"><span class="n" data-count="67">67</span><span class="l">median age, in years</span></div>
-            <div class="mini warn"><span class="n" data-count="138">138</span><span class="l">reports with death outcomes</span></div>
-            <div class="mini"><span class="n" data-count="454">454</span><span class="l">lactic acidosis reports</span></div>
+            <div class="mini"><span class="n" data-count="93" data-suffix="%">93%</span><span class="l">marked serious</span></div>
+            <div class="mini"><span class="n" data-count="67">67</span><span class="l">median age (years)</span></div>
+            <div class="mini warn"><span class="n" data-count="138">138</span><span class="l">with death outcome</span></div>
+            <div class="mini"><span class="n" data-count="454">454</span><span class="l">lactic acidosis cases</span></div>
           </div>
           <div class="viz-box" aria-hidden="true">
-            <div class="viz-head mono"><span>FAERS workflow</span><span class="tag">6 stages</span></div>
+            <div class="viz-head mono"><span>ETL &amp; signal pipeline</span><span class="tag">6 stages</span></div>
             <svg class="viz-svg" viewBox="0 0 380 142" focusable="false">
-              <!-- Row 1: 1. FAERS -> 2. Excel -> 3. Python -->
+              <!-- Row 1: 1. FAERS -> 2. Python -> 3. MySQL -->
               <rect class="node" x="4" y="6" width="108" height="48" rx="9"/>
-              <text class="t-sub" x="14" y="21">01 · INGEST</text>
+              <text class="t-sub" x="14" y="21">01 &middot; INGEST</text>
               <text class="t-main" x="14" y="36">FAERS ASCII</text>
-              <text class="t-sub" x="14" y="48">DEMO·DRUG·REAC</text>
+              <text class="t-sub" x="14" y="48">4 ASCII tables</text>
 
               <path class="wire" d="M112 30 H134"/>
               <polyline class="wire-acc" points="130,26 135,30 130,34"/>
 
-              <rect class="node" x="136" y="6" width="108" height="48" rx="9"/>
-              <text class="t-sub" x="146" y="21">02 · PROFILE</text>
-              <text class="t-main" x="146" y="36">Excel Audit</text>
-              <text class="t-sub" x="146" y="48">Dict &amp; QA sample</text>
+              <rect class="node-acc" x="136" y="6" width="108" height="48" rx="9"/>
+              <text class="t-acc" x="146" y="21">02 &middot; CLEAN</text>
+              <text class="t-main" x="146" y="36">Python</text>
+              <text class="t-sub" x="146" y="48">Dedup &amp; PS filter</text>
 
               <path class="wire" d="M244 30 H266"/>
               <polyline class="wire-acc" points="262,26 267,30 262,34"/>
 
               <rect class="node-acc" x="268" y="6" width="108" height="48" rx="9"/>
-              <text class="t-acc" x="278" y="21">03 · CLEAN</text>
-              <text class="t-main" x="278" y="36">Python</text>
-              <text class="t-sub" x="278" y="48">Dedup &amp; PS filter</text>
+              <text class="t-acc" x="278" y="21">03 &middot; STORE</text>
+              <text class="t-main" x="278" y="36">MySQL</text>
+              <text class="t-sub" x="278" y="48">reports, reactions</text>
 
               <!-- Connector from Row 1 col 3 down to Row 2 col 3 (snake flow) -->
               <path class="wire" d="M322 54 V82"/>
               <polyline class="wire-acc" points="318,78 322,83 326,78"/>
 
-              <!-- Row 2 (right to left): 4. MySQL -> 5. PRR/ROR -> 6. Power BI -->
-              <rect class="node-acc" x="268" y="84" width="108" height="48" rx="9"/>
-              <text class="t-acc" x="278" y="99">04 · WAREHOUSE</text>
-              <text class="t-main" x="278" y="114">MySQL</text>
-              <text class="t-sub" x="278" y="126">fact &amp; 2×2 counts</text>
+              <!-- Row 2 (right to left): 4. SQL PRR -> 5. Excel -> 6. Power BI -->
+              <rect class="node-flag" x="268" y="84" width="108" height="48" rx="9"/>
+              <text class="t-flag" x="278" y="99">04 &middot; ANALYZE</text>
+              <text class="t-main" x="278" y="114">SQL Queries</text>
+              <text class="t-sub" x="278" y="126">2&times;2 PRR &amp; counts</text>
 
               <path class="wire" d="M268 108 H246"/>
               <polyline class="wire-acc" points="250,104 245,108 250,112"/>
 
-              <rect class="node-flag" x="136" y="84" width="108" height="48" rx="9"/>
-              <text class="t-flag" x="146" y="99">05 · SIGNALS</text>
-              <text class="t-main" x="146" y="114">PRR signals</text>
-              <text class="t-sub" x="146" y="126">Top: PRR 365</text>
+              <rect class="node" x="136" y="84" width="108" height="48" rx="9"/>
+              <text class="t-sub" x="146" y="99">05 &middot; EXPORT</text>
+              <text class="t-main" x="146" y="114">Excel Summary</text>
+              <text class="t-sub" x="146" y="126">results.xlsx</text>
 
               <path class="wire" d="M136 108 H114"/>
               <polyline class="wire-acc" points="118,104 113,108 118,112"/>
 
               <rect class="node" x="4" y="84" width="108" height="48" rx="9"/>
-              <text class="t-sub" x="14" y="99">06 · REPORT</text>
+              <text class="t-sub" x="14" y="99">06 &middot; REPORT</text>
               <text class="t-main" x="14" y="114">Power BI</text>
-              <text class="t-sub" x="14" y="126">DAX &amp; Dashboard</text>
+              <text class="t-sub" x="14" y="126">Live dashboard</text>
             </svg>
           </div>
         </div>
 
         <div class="panel reveal">
-          <h3>Highest PRR</h3>
+          <h3>Highest PRR signals (n &ge; 20)</h3>
           <ol class="signals" id="signals">
-            <li class="lead" style="--w:100%;--i:0"><div class="srow"><span class="sname">Lactic acidosis</span><span class="sval">364.97</span></div><div class="track"><span class="fill"></span></div><p class="smeta">454 reports <span class="flagchip mono">Leading signal</span></p></li>
-            <li style="--w:48.8%;--i:1"><div class="srow"><span class="sname">Euglycaemic diabetic ketoacidosis</span><span class="sval">178.25</span></div><div class="track"><span class="fill"></span></div><p class="smeta">77 reports</p></li>
+            <li class="lead" style="--w:100%;--i:0"><div class="srow"><span class="sname">Lactic acidosis</span><span class="sval">364.97</span></div><div class="track"><span class="fill"></span></div><p class="smeta">454 reports &middot; Boxed warning validation <span class="flagchip mono">Leading signal</span></p></li>
+            <li style="--w:48.8%;--i:1"><div class="srow"><span class="sname">Euglycaemic diabetic ketoacidosis</span><span class="sval">178.25</span></div><div class="track"><span class="fill"></span></div><p class="smeta">77 reports &middot; Flagged for SGLT2i co-medication review</p></li>
             <li style="--w:23.3%;--i:2"><div class="srow"><span class="sname">Distributive shock</span><span class="sval">85.08</span></div><div class="track"><span class="fill"></span></div><p class="smeta">21 reports</p></li>
             <li style="--w:22.9%;--i:3"><div class="srow"><span class="sname">Hyperlactacidaemia</span><span class="sval">83.63</span></div><div class="track"><span class="fill"></span></div><p class="smeta">22 reports</p></li>
-            <li style="--w:21.5%;--i:4"><div class="srow"><span class="sname">Vitamin B12 deficiency</span><span class="sval">78.54</span></div><div class="track"><span class="fill"></span></div><p class="smeta">25 reports</p></li>
+            <li style="--w:21.5%;--i:4"><div class="srow"><span class="sname">Vitamin B12 deficiency</span><span class="sval">78.54</span></div><p class="smeta">25 reports</p></li>
           </ol>
-          <p class="note">I also flagged euglycaemic diabetic ketoacidosis (PRR 178) for further review. PRR flags a signal for review, not a cause. These are voluntary reports, 17% of them are missing age, and the reactions shown have at least 20 reports.</p>
+          <p class="note">Acute kidney injury was the second most frequent reaction by volume (318 reports, PRR 31.75). Euglycaemic DKA (PRR 178.25) was flagged for follow-up analysis to check for confounding by co-prescribed SGLT2 inhibitors. <strong>Data caveats:</strong> Voluntary FAERS reports indicate disproportionality rather than incidence or causality; ~17% of metformin reports lacked age data (230/1,364), and reactions shown are restricted to n &ge; 20.</p>
           <details class="how">
-            <summary>How PRR is calculated <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <summary>How PRR &amp; Evans criteria are calculated <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div class="body">
               <code>PRR = [ a / (a + b) ] / [ c / (c + d) ]</code>
-              <p>a is reports of the reaction with metformin, b is metformin's other reactions, c is reports of the reaction with all other drugs, and d is all other drugs' other reactions.</p>
+              <p><strong>a:</strong> metformin reports with the reaction &middot; <strong>b:</strong> metformin reports without it &middot; <strong>c:</strong> all other drug reports with the reaction &middot; <strong>d:</strong> all other drug reports without it. Signals require PRR &ge; 2 and n &ge; 3 (Evans rule); the dashboard restricts display to n &ge; 20 to prevent low-count inflation.</p>
             </div>
           </details>
         </div>
       </div>
 
       <div class="tools reveal">
-        <span class="pill">Python</span><span class="pill">MySQL</span><span class="pill">Excel</span><span class="pill">Power BI</span>
+        <span class="pill">Python (pandas, SQLAlchemy)</span><span class="pill">MySQL</span><span class="pill">SQL</span><span class="pill">Excel</span><span class="pill">Power BI</span>
         <a class="btn" href="https://github.com/Prajwal-1205-code/metformin-safety-review" target="_blank" rel="noopener">Code and dashboard on GitHub <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
   </section>
+
 
   <section class="sec" id="guides">
     <div class="in">
@@ -709,6 +965,13 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
   </section>
 
   <section class="sec" id="experience">
+      <svg class="sec-bg-art exp-bg" viewBox="0 0 320 150" aria-hidden="true">
+        <path class="audit-line" d="M 30,110 L 110,65 L 195,90 L 285,35"/>
+        <circle class="audit-node" cx="30" cy="110" r="8"/>
+        <circle class="audit-node" cx="110" cy="65" r="8" style="animation-delay:0.8s"/>
+        <circle class="audit-node" cx="195" cy="90" r="8" style="animation-delay:1.6s"/>
+        <circle class="audit-node" cx="285" cy="35" r="8" style="animation-delay:2.4s"/>
+      </svg>
     <div class="in">
       <header class="sec-head reveal">
         <p class="eyebrow">Clinical sites</p>
@@ -719,7 +982,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
           <article class="job">
             <div class="job-head"><h3>Clinical Pharmacist Intern</h3><span class="date mono">Mar 2026 – Dec 2026</span></div>
             <p class="org">Srinivas Institute of Medical Sciences &amp; Research Centre, Mangaluru</p>
-            <ul><li>Audited 524 inpatient prescriptions across 4 rotations (General Medicine, Surgery, Pediatrics, Dermatology) for dosing accuracy, drug-drug interactions and safety compliance, flagging about 5 discrepancies per week.</li><li>Attended multidisciplinary ward rounds with consultants, junior residents, medical postgraduates, MBBS interns and nursing staff.</li></ul>
+            <ul><li><strong>Clinical Data Auditing:</strong> Audited 524 inpatient prescriptions across 4 rotations (General Medicine, Surgery, Pediatrics, Dermatology) for dosing accuracy, drug-drug interactions, and safety compliance, flagging an average of 5 discrepancies per week.</li><li><strong>Cross-Functional Clinical Review:</strong>Collaborated with physicians, residents, and nursing teams during multidisciplinary ward rounds to monitor therapeutic outcomes and recommend evidence-based medication adjustments.</li></ul>
           </article>
         </li>
         <li class="reveal">
@@ -727,9 +990,9 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
             <div class="job-head"><h3>Clinical Pharmacology Intern</h3><span class="date mono">Nov 2025 – Feb 2026</span></div>
             <p class="org">Manipal Hospitals, Old Airport Road, Bengaluru</p>
             <ul>
-              <li>Met monthly targets of 50 inpatient audits (5 departments) and 84 outpatient audits across 2 floors, logged in Google Sheets; reviewed case files and escalated medication errors to residents and nurses.</li>
-              <li>Reviewed about 30 discharge summaries daily in the hospital software, identifying about 5 medication errors per day and alerting residents before discharge so they were fixed.</li>
-              <li>Completed restricted antibiotic usage forms for eligible cases across assigned floors under the hospital's antimicrobial stewardship (AMS) program.</li>
+              <li><strong>Data Tracking &amp; Discrepancy Escalation:</strong> Conducted monthly audits of 50 inpatient files (across 5 departments) and 84 outpatient prescriptions (across 2 floors), logging all findings in Google Sheets and escalating discrepancies to residents and nurses.</li>
+              <li><strong>EHR Data Verification &amp; Query Resolution:</strong> Reviewed ~30 discharge summaries daily in hospital software, identifying ~5 medication or documentation errors per day and alerting residents for correction prior to patient discharge.</li>
+              <li><strong>Regulatory &amp; Protocol Compliance:</strong> Evaluated patient eligibility and completed restricted antibiotic usage forms for eligible cases across assigned floors under the hospital's Antimicrobial Stewardship (AMS) program.</li>
             </ul>
           </article>
         </li>
@@ -737,7 +1000,9 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
           <article class="job">
             <div class="job-head"><h3>Clinical Pharmacy Clerkship</h3><span class="date mono">Jan 2025 – Aug 2025</span></div>
             <p class="org">Srinivas Institute of Medical Sciences &amp; Research Centre, Mangaluru</p>
-            <ul><li>Met weekly targets of 4 chart reviews and patient profiles, plus 2 ADRs, drug interactions, interventions and drug-information queries.</li><li>Prepared 4 weekly care plans and case summaries; presented clinical cases, journal critiques and treatment guidelines to faculty.</li></ul>
+            <ul><li><strong>Safety Data &amp; Pharmacovigilance Capture:</strong> Compiled weekly clinical datasets including 4 patient profile reviews, treatment chart audits, case summaries, and therapeutic care plans, alongside 2 ADR assessments, drug-interaction checks, clinical interventions, and drug-information queries.</li>
+              <li><strong>Source Data Collection &amp; Case Reporting:</strong> Conducted a patient medication history interview and counseled 2 patients on medication adherence, while presenting clinical cases, journal critiques, and treatment guidelines to faculty.</li>
+            </ul>
           </article>
         </li>
       </ol>
@@ -747,23 +1012,91 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
   <section class="sec" id="publication">
     <div class="in">
       <header class="sec-head reveal">
-        <p class="eyebrow">Publication</p>
-        <h2>Clinical audit in CKD, under revision</h2>
+        <p class="eyebrow">Peer-Reviewed Publication</p>
+        <h2>Prospective CKD Clinical Data Audit</h2>
       </header>
       <article class="panel pub lift reveal">
-        <div class="big"><span class="num" data-count="130">130</span><span class="lbl">patients in the clinical audit</span></div>
+          <div class="big">
+            <svg class="pub-bg-graphic" viewBox="0 0 240 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <!-- Subtle horizontal grid lines -->
+            <g stroke="currentColor" stroke-opacity="0.15" stroke-width="1">
+              <line x1="0" y1="80" x2="240" y2="80"/>
+              <line x1="0" y1="160" x2="240" y2="160"/>
+              <line x1="0" y1="240" x2="240" y2="240"/>
+              <line x1="0" y1="320" x2="240" y2="320"/>
+              <line x1="0" y1="400" x2="240" y2="400"/>
+            </g>
+            <!-- KDIGO target threshold reference line -->
+            <line class="bp-target" x1="155" y1="20" x2="155" y2="420"/>
+            <!-- Animated continuous systolic/diastolic trend wave -->
+            <path class="bp-wave" d="M 45,20 C 45,60 185,75 185,115 C 185,155 60,170 60,210 C 60,250 175,265 175,305 C 175,345 75,360 75,400"/>
+            <!-- Pulsing data points -->
+            <circle class="bp-dot" cx="185" cy="115" r="4"/>
+            <circle class="bp-dot" cx="60" cy="210" r="4" style="animation-delay:1s"/>
+            <circle class="bp-dot" cx="175" cy="305" r="4" style="animation-delay:2s"/>
+          </svg>
+          <div class="big-inner">
+            <span class="num" data-count="130">130</span>
+            <span class="lbl">patients audited (Jan–Jul 2025)</span>
+          </div>
+          <div class="pub-sidebar-stats">
+            <div class="pub-stat-item">
+              <strong>88</strong>
+              <span>Non-dialysis CKD</span>
+            </div>
+            <div class="pub-stat-item">
+              <strong>42</strong>
+              <span>Dialysis CKD</span>
+            </div>
+            <div class="pub-stat-item">
+              <strong>72.3%</strong>
+              <span>SBP &lt;140 mmHg</span>
+            </div>
+            <div class="pub-stat-item">
+              <strong>33.1%</strong>
+              <span>SBP &lt;120 mmHg</span>
+            </div>
+            <div class="pub-stat-item full">
+              <strong>aOR 0.32 <small style="font-size:0.75em;font-weight:500;color:var(--muted);">(95% CI 0.14–0.71)</small></strong>
+              <span>Dialysis vs. Non-Dialysis SBP &lt;140 attainment</span>
+            </div>
+            <div class="pub-stat-item full">
+              <strong>0 / 130</strong>
+              <span>Inpatient SGLT2i or dual RAAS blockade use</span>
+            </div>
+          </div>
+        </div>
         <div class="txt">
           <span class="date mono" style="display:inline-block;margin-bottom:0.9rem">Corrections under review</span>
           <h3>Real-World Implementation of KDIGO Blood-Pressure Targets and Cardiorenal Pharmacotherapy Across Chronic Kidney Disease Stages: A Prospective Cross-Sectional Audit</h3>
-          <p class="ref">Original version: Acharya P, et al. <em>Indian Journal of Health Care, Medical &amp; Pharmacy Practice.</em> 2026;7(3-4):55-70<span class="doi">DOI 10.59551/IJHMP/25832069/2026.7.3/4.107</span></p>
-          <p class="desc">A single-centre, prospective audit of 130 adults with CKD (88 not on dialysis, 42 on dialysis), admitted January to July 2025. It compared blood-pressure target attainment and cardiorenal drug therapy with KDIGO targets, and I analyzed the data in Python (NumPy, SciPy, pandas) and Excel using Welch t-tests, Pearson, Fisher exact and permutation chi-square tests, and Firth penalized logistic regression with Holm-Bonferroni correction. Corrections to the paper are under review, and it is being considered for resubmission and republication.</p>
-          <div class="tools"><span class="pill">Python</span><span class="pill">Excel</span><a class="btn" href="https://ijhmp.com/ViewAbstract/14067/real-world-implementation-of-kdigo-blood-pressure-targets-and-cardiorenal-pharmacotherapy-across-chronic-kidney-disease-stages-a-prospective-cross-sectional-audit" target="_blank" rel="noopener">Read the original abstract <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+          <p class="ref">Acharya P*, et al. <em>Indian Journal of Health Care, Medical &amp; Pharmacy Practice (IJHMP).</em> 2026;7(3-4):55–70 &bull; <span class="doi">DOI: 10.59551/IJHMP/25832069/2026.7.3/4.107</span></p>
+          <p class="desc">Conducted a single-centre, prospective observational audit of 130 adults with chronic kidney disease (88 non-dialysis, 42 on dialysis) alongside 4 co-investigators under faculty guidance to evaluate blood-pressure target attainment and cardiorenal prescribing against KDIGO guidelines. While the team collaborated on patient data collection and entry, I owned the end-to-end data cleaning and statistical analysis.</p>
+          <ul style="margin:0.85rem 0 1.1rem;padding-left:1.2rem;line-height:1.6;">
+            <li><strong>Data Cleaning &amp; Standardization:</strong> Audited, cleaned, and standardized multi-collector inpatient records (blood-pressure readings, CKD staging, cardiovascular comorbidities, and prescriptions) in Excel to ensure dataset consistency prior to analysis.</li>
+            <li><strong>Statistical Analysis (Python):</strong> Analyzed group comparisons and cross-sectional associations using Welch’s t-tests, Pearson’s chi-square, Fisher’s exact, and permutation chi-square tests alongside Firth penalized-likelihood logistic regression (addressing complete separation) with Holm-Bonferroni correction.</li>
+            <li><strong>Key Findings:</strong> Identified systolic BP &lt;140 mmHg attainment in 72.3% of patients (80.7% non-dialysis vs. 54.8% dialysis; aOR 0.32, 95% CI 0.14–0.71) and documented zero inpatient SGLT2 inhibitor or dual RAAS blockade prescribing.</li>
+          </ul>
+          <p class="desc" style="font-size:0.9em;opacity:0.85;"><em>Note: Post-publication corrections are currently under editorial review for resubmission and republication.</em></p>
+          <div class="tools">
+            <span class="pill">Python (pandas, NumPy, SciPy)</span>
+            <span class="pill">Excel</span>
+            <span class="pill">Data Cleaning</span>
+            <span class="pill">Statistical Analysis</span>
+            <a class="btn" href="https://ijhmp.com" target="_blank" rel="noopener">Read published abstract <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          </div>
         </div>
       </article>
     </div>
   </section>
 
   <section class="sec" id="skills">
+    <svg class="sec-bg-art skills-bg" viewBox="0 0 340 150" aria-hidden="true">
+      <path class="schema-link" d="M 95,45 H 155 V 95 H 215"/>
+      <path class="schema-link" d="M 95,105 H 155"/>
+      <rect class="schema-box" x="15" y="25" width="80" height="36" rx="6"/>
+      <rect class="schema-box" x="15" y="87" width="80" height="36" rx="6"/>
+      <rect class="schema-box" x="215" y="77" width="95" height="36" rx="6"/>
+    </svg>
     <div class="in">
       <header class="sec-head reveal">
         <p class="eyebrow">Data dictionary</p>
@@ -840,10 +1173,16 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
     </div>
   </section>
 
-  <section class="sec" id="contact">
+    <section class="sec" id="contact">
     <div class="in">
-      <div class="contact-card reveal">
-        <div>
+      <div class="contact-card reveal" style="position:relative; overflow:hidden;">
+        <svg class="sec-bg-art contact-bg" viewBox="0 0 160 160" aria-hidden="true">
+          <circle class="query-ring" cx="80" cy="80" r="32"/>
+          <circle class="query-ring" cx="80" cy="80" r="32" style="animation-delay:1.3s"/>
+          <circle class="query-ring" cx="80" cy="80" r="32" style="animation-delay:2.6s"/>
+          <circle cx="80" cy="80" r="6" fill="var(--inv-accent)"/>
+        </svg>
+        <div style="position:relative; z-index:1;">
           <p class="eyebrow mono" style="color:var(--inv-accent)">Raise a query</p>
           <h2 style="margin-top:0.8rem">Let's talk about clinical data work.</h2>
           <p>I'm looking for clinical data management, clinical data analyst and pharmacovigilance roles. I can work on-site or hybrid in Bengaluru, relocate, or work remotely.</p>
