@@ -412,6 +412,7 @@ img { display: block; }
 .certs li:last-child { border-bottom: 0; padding-bottom: 0; }
 .certs .t { font-weight: 600; line-height: 1.35; }
 .certs .s { grid-column: 1; color: var(--muted); font-size: 0.88rem; }
+.certs .cv { color: var(--accent); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
 .certs .date { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
 
 /* contact */
@@ -529,7 +530,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
   <section class="hero" id="top">
     <div class="in hero-in">
       <div class="hero-copy">
-        <p class="status rise" style="--d:0"><span class="dot" aria-hidden="true"></span>Open to work · Bengaluru or remote</p>
+        <p class="status rise" style="--d:0"><span class="dot" aria-hidden="true"></span>Open to work · Bengaluru, Mangaluru or remote</p>
         <h1 class="rise" style="--d:1"><span>Prajwal</span><span class="acc">Acharya</span></h1>
         <p class="role rise" style="--d:2">Pharm.D graduate moving into clinical data management and analytics.</p>
         <div class="targets rise" style="--d:3">
@@ -565,8 +566,8 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
         <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span><span><span class="tname">SQL</span><span class="tsub">MySQL</span></span></li>
         <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span><span><span class="tname">Power BI</span><span class="tsub">Dashboards</span></span></li>
         <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><span><span class="tname">Excel</span><span class="tsub">Pivot tables</span></span></li>
-        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></span><span><span class="tname">CDISC</span><span class="tsub">SDTM, ADaM (learning)</span></span></li>
-        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span><span class="tname">ICH-GCP</span><span class="tsub">E6(R3)</span></span></li><li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span><span><span class="tname">21 CFR Part 11</span><span class="tsub">Electronic records</span></span></li>
+        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></span><span><span class="tname">CDISC</span><span class="tsub">CDASH, SDTM, ADaM</span></span></li>
+        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span><span class="tname">ICH-GCP</span><span class="tsub">E6(R3)</span></span></li><li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span><span><span class="tname">21 CFR Part 11</span><span class="tsub">Electronic records</span></span></li><li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h6M9 11h4"/></svg></span><span><span class="tname">MedDRA</span><span class="tsub">Coding (foundational)</span></span></li>
       </ul>
     </div>
   </section>
@@ -718,7 +719,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
           <article class="job">
             <div class="job-head"><h3>Clinical Pharmacist Intern</h3><span class="date mono">Mar 2026 – Dec 2026</span></div>
             <p class="org">Srinivas Institute of Medical Sciences &amp; Research Centre, Mangaluru</p>
-            <ul><li>Audited 2 inpatient prescriptions daily across 4 rotations (General Medicine, Surgery, Pediatrics, Dermatology) for dosing accuracy, drug-drug interactions and safety compliance.</li><li>Attended multidisciplinary ward rounds with consultants, junior residents, medical postgraduates, MBBS interns and nursing staff.</li></ul>
+            <ul><li>Audited 524 inpatient prescriptions across 4 rotations (General Medicine, Surgery, Pediatrics, Dermatology) for dosing accuracy, drug-drug interactions and safety compliance, flagging about 5 discrepancies per week.</li><li>Attended multidisciplinary ward rounds with consultants, junior residents, medical postgraduates, MBBS interns and nursing staff.</li></ul>
           </article>
         </li>
         <li class="reveal">
@@ -727,7 +728,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
             <p class="org">Manipal Hospitals, Old Airport Road, Bengaluru</p>
             <ul>
               <li>Met monthly targets of 50 inpatient audits (5 departments) and 84 outpatient audits across 2 floors, logged in Google Sheets; reviewed case files and escalated medication errors to residents and nurses.</li>
-              <li>Audited discharge summaries in the hospital software and alerted residents before discharge so medication errors were fixed.</li>
+              <li>Reviewed about 30 discharge summaries daily in the hospital software, identifying about 5 medication errors per day and alerting residents before discharge so they were fixed.</li>
               <li>Completed restricted antibiotic usage forms for eligible cases across assigned floors under the hospital's antimicrobial stewardship (AMS) program.</li>
             </ul>
           </article>
@@ -755,7 +756,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
           <span class="date mono" style="display:inline-block;margin-bottom:0.9rem">Corrections under review</span>
           <h3>Real-World Implementation of KDIGO Blood-Pressure Targets and Cardiorenal Pharmacotherapy Across Chronic Kidney Disease Stages: A Prospective Cross-Sectional Audit</h3>
           <p class="ref">Original version: Acharya P, et al. <em>Indian Journal of Health Care, Medical &amp; Pharmacy Practice.</em> 2026;7(3-4):55-70<span class="doi">DOI 10.59551/IJHMP/25832069/2026.7.3/4.107</span></p>
-          <p class="desc">A single-centre, prospective audit of 130 adults with CKD (88 not on dialysis, 42 on dialysis), admitted January to July 2025. It compared blood-pressure target attainment and cardiorenal drug therapy with KDIGO targets, and I analyzed the data in Python and Excel. Corrections to the paper are under review, and it is being considered for resubmission and republication.</p>
+          <p class="desc">A single-centre, prospective audit of 130 adults with CKD (88 not on dialysis, 42 on dialysis), admitted January to July 2025. It compared blood-pressure target attainment and cardiorenal drug therapy with KDIGO targets, and I analyzed the data in Python (NumPy, SciPy, pandas) and Excel using Welch t-tests, Pearson, Fisher exact and permutation chi-square tests, and Firth penalized logistic regression with Holm-Bonferroni correction. Corrections to the paper are under review, and it is being considered for resubmission and republication.</p>
           <div class="tools"><span class="pill">Python</span><span class="pill">Excel</span><a class="btn" href="https://ijhmp.com/ViewAbstract/14067/real-world-implementation-of-kdigo-blood-pressure-targets-and-cardiorenal-pharmacotherapy-across-chronic-kidney-disease-stages-a-prospective-cross-sectional-audit" target="_blank" rel="noopener">Read the original abstract <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
         </div>
       </article>
@@ -769,9 +770,9 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
         <h2>Tools, methods and clinical practice</h2>
       </header>
       <div class="grid2 even eq" style="margin-top:0">
-        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Technical</h3><div class="chips"><span class="pill">Python (Pandas, cleaning and wrangling)</span><span class="pill">SQL (MySQL)</span><span class="pill">Excel (pivot tables, data validation)</span><span class="pill">Power BI</span><span class="pill">Google Sheets</span></div></div>
-        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Data analysis</h3><div class="chips"><span class="pill">Data cleaning</span><span class="pill">Data validation</span><span class="pill">Biostatistics</span><span class="pill">Signal detection (PRR)</span></div></div>
-        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Clinical and regulatory</h3><div class="chips"><span class="pill">ICH-GCP E6(R3)</span><span class="pill">Source record review</span><span class="pill">21 CFR Part 11</span><span class="pill">CDISC (SDTM, ADaM; in progress)</span></div></div>
+        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Technical and analytics</h3><div class="chips"><span class="pill">Python (Pandas, NumPy, SciPy)</span><span class="pill">SQL (MySQL)</span><span class="pill">Excel (pivot tables, data validation)</span><span class="pill">Power BI</span><span class="pill">Google Sheets</span><span class="pill">Data cleaning</span><span class="pill">Data validation</span><span class="pill">Biostatistics</span><span class="pill">Signal detection (PRR)</span></div></div>
+        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>CDM workflows (foundational)</h3><div class="chips"><span class="pill">CRF design</span><span class="pill">EDC systems</span><span class="pill">Query management</span><span class="pill">Database lock</span><span class="pill">Source data verification (SDV)</span><span class="pill">System validation (CSV)</span></div></div>
+        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Clinical and regulatory</h3><div class="chips"><span class="pill">ICH-GCP E6(R3)</span><span class="pill">ALCOA+ data integrity</span><span class="pill">21 CFR Part 11</span><span class="pill">CDISC (CDASH, SDTM, ADaM; foundational)</span><span class="pill">MedDRA coding (foundational)</span><span class="pill">Source record review</span></div></div>
         <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg>Clinical pharmacy</h3><div class="chips"><span class="pill">ADR reporting</span><span class="pill">Prescription auditing</span><span class="pill">Drug interaction review</span><span class="pill">Medication error identification</span><span class="pill">Antimicrobial stewardship</span></div></div>
       </div>
     </div>
@@ -788,7 +789,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
           <h3>Degree</h3>
           <p class="org" style="margin-top:0;color:var(--ink);font-family:var(--font-display);font-weight:600;font-size:1.35rem;line-height:1.2">Doctor of Pharmacy (Pharm.D)</p>
           <p class="org">Srinivas College of Pharmacy, Mangaluru</p>
-          <div class="meta"><span class="date mono">2021 – 2026</span><span class="date mono">Aggregate 77.27%</span></div>
+          <div class="meta"><span class="date mono">2021 – 2026</span><span class="date mono">Aggregate 77.95%</span></div>
           <p class="org" style="margin-top:1rem">Coursework: Biostatistics and Research Methodology, Clinical Research, Pharmacoepidemiology and Pharmacoeconomics.</p>
           <div class="viz-box" aria-hidden="true">
             <div class="viz-head mono"><span>Clinical-to-data pathway</span><span class="tag">6 yrs</span></div>
@@ -827,11 +828,12 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
         <div class="panel lift reveal">
           <h3>Certifications</h3>
           <ul class="certs">
+            <li><span class="t">Clinical Data Management</span><span class="s">Great Learning · <a class="cv" href="https://www.mygreatlearning.com/certificate/KVKHQMQY" target="_blank" rel="noopener">Verify</a></span><span class="date mono">Dec 2026</span></li>
             <li><span class="t">Introduction to Data Management for Clinical Research Studies</span><span class="s">The Global Health Network</span><span class="date mono">Dec 2026</span></li>
             <li><span class="t">ICH Good Clinical Practice E6(R3)</span><span class="s">The Global Health Network</span><span class="date mono">Nov 2026</span></li>
-            <li><span class="t">Python for Health Sciences and Healthcare</span><span class="s">LinkedIn Learning</span><span class="date mono">Nov 2026</span></li>
-            <li><span class="t">SQL for Healthcare Professionals</span><span class="s">LinkedIn Learning</span><span class="date mono">Aug 2026</span></li>
-            <li><span class="t">Top 10 Skills for Healthcare Data Analysts</span><span class="s">LinkedIn Learning</span><span class="date mono">Aug 2026</span></li>
+            <li><span class="t">Python for Health Sciences and Healthcare</span><span class="s">LinkedIn Learning · <a class="cv" href="https://www.linkedin.com/learning/certificates/bdc7c55d20148380c996a11e66a3743291f73449ca470bdbd83605e2eb365136/" target="_blank" rel="noopener">Verify</a></span><span class="date mono">Nov 2026</span></li>
+            <li><span class="t">SQL for Healthcare Professionals</span><span class="s">LinkedIn Learning · <a class="cv" href="https://www.linkedin.com/learning/certificates/b382eb8093450d64e61a0a44b7bd5d8a5943efd8e4e2abb8f26610f2c6e7ad33/" target="_blank" rel="noopener">Verify</a></span><span class="date mono">Aug 2026</span></li>
+            <li><span class="t">Top 10 Skills for Healthcare Data Analysts</span><span class="s">LinkedIn Learning · <a class="cv" href="https://www.linkedin.com/learning/certificates/be7af6ba302eac6bbeea38a8fb44d00becc0668a2e0247dd0b779e2821fb51c3/" target="_blank" rel="noopener">Verify</a></span><span class="date mono">Aug 2026</span></li>
           </ul>
         </div>
       </div>
@@ -871,7 +873,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
 </main>
 
 <footer>
-  <div class="in foot mono"><span>Prajwal Acharya</span><span>Mangaluru, Karnataka</span><span>Last updated 7 Dec 2026</span></div>
+  <div class="in foot mono"><span>Prajwal Acharya</span><span>Mangaluru, Karnataka</span><span>Last updated 10 Dec 2026</span></div>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Dashboard screenshot, enlarged">
