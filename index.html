@@ -26,7 +26,7 @@
   --surface-2: #F7FAFC;
   --ink: #0C2036;
   --muted: #4E647A;
-  --rule: #D6E0E8;
+  --rule: #A6B7C7;
   --accent: #0B6F80;
   --accent-ink: #FFFFFF;
   --accent-soft: #DDF0F3;
@@ -37,10 +37,11 @@
   --shadow-lg: 0 2px 4px rgba(12, 32, 54, 0.08), 0 16px 40px rgba(12, 32, 54, 0.12);
   --grid-major: rgba(11, 111, 128, 0.11);
   --grid-minor: rgba(11, 111, 128, 0.05);
+  --section-art-opacity: 0.38;
   --inv-bg: #0C2036;
   --inv-fg: #F1F7FB;
   --inv-muted: #A3B8CB;
-  --inv-rule: #254059;
+  --inv-rule: #36556D;
   --inv-accent: #6FD3E0;
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -54,7 +55,7 @@
     --surface-2: #0D1B29;
     --ink: #E7F0F7;
     --muted: #9AB0C3;
-    --rule: #213446;
+    --rule: #405A70;
     --accent: #58C4D4;
     --accent-ink: #05161C;
     --accent-soft: #103540;
@@ -65,10 +66,11 @@
     --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.45), 0 16px 40px rgba(0, 0, 0, 0.4);
     --grid-major: rgba(88, 196, 212, 0.11);
     --grid-minor: rgba(88, 196, 212, 0.045);
+    --section-art-opacity: 0.55;
     --inv-bg: #0F2A40;
     --inv-fg: #EAF4FA;
     --inv-muted: #9DB5C9;
-    --inv-rule: #264A66;
+    --inv-rule: #3B5E76;
     --inv-accent: #6FD3E0;
     color-scheme: dark;
   }
@@ -80,7 +82,7 @@
   --surface-2: #0D1B29;
   --ink: #E7F0F7;
   --muted: #9AB0C3;
-  --rule: #213446;
+  --rule: #405A70;
   --accent: #58C4D4;
   --accent-ink: #05161C;
   --accent-soft: #103540;
@@ -91,10 +93,11 @@
   --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.45), 0 16px 40px rgba(0, 0, 0, 0.4);
   --grid-major: rgba(88, 196, 212, 0.11);
   --grid-minor: rgba(88, 196, 212, 0.045);
+  --section-art-opacity: 0.55;
   --inv-bg: #0F2A40;
   --inv-fg: #EAF4FA;
   --inv-muted: #9DB5C9;
-  --inv-rule: #264A66;
+  --inv-rule: #3B5E76;
   --inv-accent: #6FD3E0;
   color-scheme: dark;
 }
@@ -263,7 +266,7 @@ img { display: block; }
   position: absolute;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.18;
+  opacity: var(--section-art-opacity);
 }
 .sec > .in {
   position: relative;
@@ -303,7 +306,7 @@ img { display: block; }
 }
 
 /* 2. Experience Section: Clinical Audit Verification Check-Nodes */
-.exp-bg {
+.exp-bg, .edu-bg {
   right: 1rem;
   top: 2rem;
   width: min(360px, 38vw);
@@ -447,12 +450,18 @@ img { display: block; }
 @media (max-width: 820px) {
   .sec-bg-art { display: none; }
 }
-@media (min-width: 1760px) {
-  .sig-bg, .exp-bg, .guides-bg, .skills-bg {
-    width: clamp(180px, calc(50vw - 700px), 440px);
+@media (min-width: 1200px) and (max-width: 1759px) {
+  .sig-bg, .exp-bg, .guides-bg, .skills-bg, .edu-bg {
+    left: auto;
+    right: clamp(48px, calc(50vw - 592px), 240px);
   }
-  .sig-bg, .exp-bg { right: 0; }
-  .guides-bg, .skills-bg { left: 0; right: auto; }
+}
+@media (min-width: 1760px) {
+  .sig-bg, .exp-bg, .guides-bg, .skills-bg, .edu-bg {
+    width: clamp(240px, calc(50vw - 640px), 480px);
+    left: auto;
+    right: clamp(420px, 30vw, 600px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .sig-sweep, .sig-spike, .sig-beacon, .audit-line, .audit-node,
@@ -1203,6 +1212,17 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
   </section>
 
   <section class="sec" id="education">
+    <svg class="sec-bg-art edu-bg" viewBox="0 0 320 150" aria-hidden="true">
+      <path class="audit-line" d="M28 105 C68 105 76 77 112 77 S164 92 202 72 S250 46 292 38"/>
+      <circle class="audit-node" cx="28" cy="105" r="8"/>
+      <circle class="audit-node" cx="112" cy="77" r="8" style="animation-delay:0.8s"/>
+      <circle class="audit-node" cx="202" cy="72" r="8" style="animation-delay:1.6s"/>
+      <circle class="audit-node" cx="292" cy="38" r="8" style="animation-delay:2.4s"/>
+      <text class="skills-label" x="28" y="130" text-anchor="middle">2021</text>
+      <text class="skills-label" x="112" y="102" text-anchor="middle">2023</text>
+      <text class="skills-label" x="202" y="97" text-anchor="middle">2025</text>
+      <text class="skills-label" x="292" y="63" text-anchor="middle">2026</text>
+    </svg>
     <div class="in">
       <header class="sec-head reveal">
         <p class="eyebrow">Qualifications and training</p>
