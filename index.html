@@ -323,27 +323,87 @@ img { display: block; }
   animation: nodeFloat 5s ease-in-out infinite alternate;
 }
 
-/* 3. Skills (Data Dictionary) Section: Relational Schema / ETL Data Packets */
+/* 3. Skills Section: Connected clinical-data capabilities */
 .skills-bg {
   right: 0;
   top: 1.5rem;
-  width: min(400px, 42vw);
+  width: min(390px, 40vw);
   height: auto;
 }
-.schema-link {
+.skills-link {
   fill: none;
   stroke: var(--accent);
   stroke-width: 1.5;
-  stroke-dasharray: 4 4;
-  animation: dashFlow 12s linear infinite;
+  stroke-dasharray: 5 6;
+  animation: dashFlow 16s linear infinite;
 }
-.schema-box {
+.skills-orbit {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 6;
+}
+.skills-node {
   fill: var(--surface);
   stroke: var(--accent);
   stroke-width: 1.5;
 }
+.skills-core {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+.skills-pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringExpand 3.6s ease-out infinite;
+}
+.skills-label {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
 
-/* 4. Contact Section: Query Resolution Pulse */
+/* 4. Guides Section: Learning resources and connected topics */
+.guides-bg {
+  right: 0;
+  top: 2rem;
+  width: min(340px, 38vw);
+  height: auto;
+}
+.guide-wire {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+  animation: dashFlow 17s linear infinite;
+}
+.guide-sheet {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: guideFloat 6s ease-in-out infinite alternate;
+}
+.guide-sheet.back { animation-delay: -2s; }
+.guide-rule {
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.guide-mark {
+  fill: var(--accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beaconPulse 3.2s ease-in-out infinite;
+}
+
+/* 5. Contact Section: Query Resolution Pulse */
 .contact-bg {
   right: 2rem;
   bottom: 1rem;
@@ -375,6 +435,10 @@ img { display: block; }
   0% { transform: translateY(0px); }
   100% { transform: translateY(-6px); }
 }
+@keyframes guideFloat {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-5px); }
+}
 @keyframes ringExpand {
   0% { opacity: 0.75; transform: scale(0.5); transform-box: fill-box; transform-origin: center; }
   100% { opacity: 0; transform: scale(1.45); transform-box: fill-box; transform-origin: center; }
@@ -384,7 +448,8 @@ img { display: block; }
   .sec-bg-art { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sig-sweep, .sig-spike, .sig-beacon, .audit-line, .audit-node, .schema-link, .query-ring {
+  .sig-sweep, .sig-spike, .sig-beacon, .audit-line, .audit-node,
+  .skills-link, .skills-pulse, .guide-wire, .guide-sheet, .guide-mark, .query-ring {
     animation: none !important;
     stroke-dashoffset: 0 !important;
   }
@@ -947,6 +1012,16 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
 
 
   <section class="sec" id="guides">
+    <svg class="sec-bg-art guides-bg" viewBox="0 0 340 160" aria-hidden="true">
+      <path class="guide-wire" d="M66 79 H129 C146 79 146 46 163 46 H198 M129 79 C146 79 146 112 163 112 H198"/>
+      <rect class="guide-sheet back" x="195" y="24" width="92" height="112" rx="9"/>
+      <rect class="guide-sheet" x="211" y="34" width="92" height="112" rx="9"/>
+      <path class="guide-rule" d="M229 63h46 M229 76h54 M229 89h42 M229 111h46 M229 124h32"/>
+      <circle class="guide-mark" cx="229" cy="50" r="4"/>
+      <circle cx="66" cy="79" r="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+      <circle cx="198" cy="46" r="4" fill="var(--accent)"/>
+      <circle cx="198" cy="112" r="4" fill="var(--accent)"/>
+    </svg>
     <div class="in">
       <header class="sec-head reveal">
         <p class="eyebrow">Training log</p>
@@ -1091,11 +1166,20 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
 
   <section class="sec" id="skills">
     <svg class="sec-bg-art skills-bg" viewBox="0 0 340 150" aria-hidden="true">
-      <path class="schema-link" d="M 95,45 H 155 V 95 H 215"/>
-      <path class="schema-link" d="M 95,105 H 155"/>
-      <rect class="schema-box" x="15" y="25" width="80" height="36" rx="6"/>
-      <rect class="schema-box" x="15" y="87" width="80" height="36" rx="6"/>
-      <rect class="schema-box" x="215" y="77" width="95" height="36" rx="6"/>
+      <circle class="skills-orbit" cx="170" cy="76" r="56"/>
+      <path class="skills-link" d="M 102,35 L 133,57 M 238,35 L 207,57 M 102,117 L 133,95 M 238,117 L 207,95"/>
+      <rect class="skills-node" x="18" y="19" width="84" height="32" rx="8"/>
+      <rect class="skills-node" x="238" y="19" width="84" height="32" rx="8"/>
+      <rect class="skills-node" x="18" y="101" width="84" height="32" rx="8"/>
+      <rect class="skills-node" x="238" y="101" width="84" height="32" rx="8"/>
+      <text class="skills-label" x="60" y="39" text-anchor="middle">ANALYTICS</text>
+      <text class="skills-label" x="280" y="39" text-anchor="middle">DATA SYSTEMS</text>
+      <text class="skills-label" x="60" y="121" text-anchor="middle">CLINICAL</text>
+      <text class="skills-label" x="280" y="121" text-anchor="middle">STANDARDS</text>
+      <circle class="skills-pulse" cx="170" cy="76" r="24"/>
+      <circle class="skills-core" cx="170" cy="76" r="20"/>
+      <path d="M 161,69 C 161,65 179,65 179,69 V 83 C 179,87 161,87 161,83 Z M 161,69 C 161,73 179,73 179,69 M 161,76 C 161,80 179,80 179,76"
+        fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
     </svg>
     <div class="in">
       <header class="sec-head reveal">
