@@ -116,10 +116,10 @@ img { display: block; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .mono { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.07em; text-transform: uppercase; }
 .in {
-  max-width: 1080px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-left: max(clamp(20px, 3.5vw, 56px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(20px, 3.5vw, 56px), env(safe-area-inset-right, 0px));
 }
 .i { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
@@ -446,6 +446,13 @@ img { display: block; }
 
 @media (max-width: 820px) {
   .sec-bg-art { display: none; }
+}
+@media (min-width: 1760px) {
+  .sig-bg, .exp-bg, .guides-bg, .skills-bg {
+    width: clamp(180px, calc(50vw - 700px), 440px);
+  }
+  .sig-bg, .exp-bg { right: 0; }
+  .guides-bg, .skills-bg { left: 0; right: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sig-sweep, .sig-spike, .sig-beacon, .audit-line, .audit-node,
