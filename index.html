@@ -453,16 +453,19 @@ img { display: block; }
     display: block;
     position: relative;
     inset: auto;
-    width: min(154px, 42vw);
-    min-width: 112px;
+    width: min(132px, 36vw);
+    min-width: 108px;
     height: auto;
     margin: 0 12px 0 auto;
   }
+  .mobile-motion .skills-label { display: none; }
 }
 @media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
   .mobile-motion:not(.in-view) .sig-sweep,
   .mobile-motion:not(.in-view) .sig-spike,
   .mobile-motion:not(.in-view) .sig-beacon,
+  .mobile-motion:not(.in-view) .skills-link,
+  .mobile-motion:not(.in-view) .skills-pulse,
   .mobile-motion:not(.in-view) .guide-wire,
   .mobile-motion:not(.in-view) .guide-sheet,
   .mobile-motion:not(.in-view) .guide-mark,
@@ -473,6 +476,8 @@ img { display: block; }
   .mobile-motion.in-view .sig-sweep,
   .mobile-motion.in-view .sig-spike,
   .mobile-motion.in-view .sig-beacon,
+  .mobile-motion.in-view .skills-link,
+  .mobile-motion.in-view .skills-pulse,
   .mobile-motion.in-view .guide-wire,
   .mobile-motion.in-view .guide-sheet,
   .mobile-motion.in-view .guide-mark,
@@ -505,6 +510,10 @@ img { display: block; }
 /* sections */
 .sec { padding-block: clamp(3.5rem, 8vw, 6rem) 0; scroll-margin-top: 3.5rem; }
 .sec-head { margin-bottom: 2rem; }
+@media (max-width: 820px) {
+  .sec { padding-top: 2.5rem; }
+  .sec-head { margin-bottom: 1.5rem; }
+}
 .eyebrow { color: var(--accent); }
 .sec-head h2 { margin-top: 0.6rem; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 4.8vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; max-width: 22ch; }
 .sec-head .sub { margin-top: 1rem; color: var(--muted); max-width: 62ch; }
@@ -646,20 +655,16 @@ img { display: block; }
 @media (max-width: 700px) { .pub { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 821px) {
   .pub .big {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
+    justify-content: flex-start;
+    align-items: stretch;
     padding: 1.75rem 1.15rem;
   }
   .pub .big-inner {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
     display: flex;
-    align-items: baseline;
-    gap: 0.9rem;
-    white-space: nowrap;
-    margin: auto 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    margin: 0;
     padding-bottom: 1.25rem;
   }
   .pub .big .num {
@@ -1087,7 +1092,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
   </section>
 
   <section class="sec" id="experience">
-      <svg class="sec-bg-art exp-bg" viewBox="0 0 320 150" aria-hidden="true">
+      <svg class="sec-bg-art exp-bg mobile-motion" viewBox="0 0 320 150" aria-hidden="true">
         <path class="audit-line" d="M 30,110 L 110,65 L 195,90 L 285,35"/>
         <circle class="audit-node" cx="30" cy="110" r="8"/>
         <circle class="audit-node" cx="110" cy="65" r="8" style="animation-delay:0.8s"/>
@@ -1212,7 +1217,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); 
   </section>
 
   <section class="sec" id="skills">
-    <svg class="sec-bg-art skills-bg" viewBox="0 0 340 150" aria-hidden="true">
+    <svg class="sec-bg-art skills-bg mobile-motion" viewBox="0 0 340 150" aria-hidden="true">
       <circle class="skills-orbit" cx="170" cy="76" r="56"/>
       <path class="skills-link" d="M 102,35 L 133,57 M 238,35 L 207,57 M 102,117 L 133,95 M 238,117 L 207,95"/>
       <rect class="skills-node" x="18" y="19" width="84" height="32" rx="8"/>
