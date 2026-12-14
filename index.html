@@ -359,19 +359,6 @@ img { display: block; }
 
 /* Hero */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); scroll-margin-top: 4rem; }
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
-  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
-  -webkit-mask-image: radial-gradient(ellipse 85% 95% at 78% 18%, #000 8%, transparent 72%);
-  mask-image: radial-gradient(ellipse 85% 95% at 78% 18%, #000 8%, transparent 72%);
-}
 .hero-in {
   position: relative;
   display: grid;
@@ -1600,7 +1587,7 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
       <a href="#guides">Guides</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="nav-resume" href="./Prajwal_Acharya_Clinical_Data_Resume_New.pdf" download aria-label="Download resume PDF">
+    <a class="nav-resume" href="./Prajwal_Acharya_Clinical_Data_Resume.pdf" download aria-label="Download resume PDF">
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       <span>Resume</span>
     </a>
@@ -1712,7 +1699,7 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
         </div>
         <p class="about rise" style="--d:3">Pharm.D graduate with clinical pharmacy internship experience auditing inpatient prescriptions and discharge summaries across hospital departments. Building practical readiness for clinical data roles through hands-on data cleaning, validation, and pharmacovigilance analysis in Python, SQL, Excel, and Power BI.</p>
         <div class="cta rise" style="--d:4">
-          <a class="btn primary down" href="./Prajwal_Acharya_Clinical_Data_Resume_New.pdf" download>Download resume <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
+          <a class="btn primary down" href="./Prajwal_Acharya_Clinical_Data_Resume.pdf" download>Download resume <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
           <a class="btn down" href="#project">View project <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
           <a class="btn" href="#contact">Get in touch <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
