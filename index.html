@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Portfolio of Dr. Prajwal Acharya, Pharm.D graduate seeking entry-level Clinical Data Associate and Clinical Data Analyst roles.">
+<meta name="description" content="Portfolio of Dr. Prajwal Acharya, Pharm.D graduate seeking entry-level Clinical Data Associate and Clinical Data Analyst roles. Excel CDM &amp; lab reconciliation (72,889 EDC records) and FDA FAERS metformin analysis.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dr. Prajwal Acharya | Clinical Data Associate &amp; Clinical Data Analyst">
-<meta property="og:description" content="Pharm.D graduate seeking entry-level Clinical Data Associate and Clinical Data Analyst roles. FDA FAERS metformin signal analysis in Python, SQL and Power BI.">
+<meta property="og:description" content="Pharm.D graduate seeking entry-level Clinical Data Associate and Clinical Data Analyst roles. Excel CDM &amp; lab reconciliation (72,889 records) and FDA FAERS metformin signal analysis.">
 <meta property="og:url" content="https://prajwal-1205-code.github.io/">
 <meta property="og:image" content="https://prajwal-1205-code.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -209,19 +209,20 @@ img { display: block; }
 
 .toolstrip {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
   gap: 0.85rem;
   margin-top: 1.25rem;
   padding-bottom: clamp(2.5rem, 5vw, 3.75rem);
 }
-.toolstrip .tool { flex: 0 0 calc((100% - 2.55rem) / 4); min-width: 0; }
+.toolstrip .tool { min-width: 0; height: 100%; }
 .tool {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   min-width: 0;
+  height: 100%;
   padding: 0.75rem 0.9rem;
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -244,8 +245,7 @@ img { display: block; }
 .tname { display: block; font-weight: 600; font-size: 0.92rem; line-height: 1.2; }
 .tsub { display: block; color: var(--muted); font-size: 0.78rem; line-height: 1.3; margin-top: 0.1rem; }
 .tool > span:last-child { min-width: 0; }
-@media (max-width: 1000px) { .toolstrip .tool { flex-basis: calc((100% - 1.7rem) / 3); } }
-@media (max-width: 520px) { .toolstrip .tool { flex-basis: calc((100% - 0.85rem) / 2); } }
+@media (max-width: 960px) { .toolstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .panel > h3 { display: flex; align-items: center; gap: 0.5rem; }
 .panel > h3 .i { width: 1.2em; height: 1.2em; color: var(--accent); }
 
@@ -471,10 +471,14 @@ img { display: block; }
 .stats {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
   gap: var(--grid-gap);
 }
 .stat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 16px;
@@ -491,7 +495,8 @@ img { display: block; }
   font-variant-numeric: tabular-nums;
 }
 .lbl { display: block; margin-top: 0.55rem; color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
-@media (max-width: 700px) { .stats { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 960px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .stats { grid-template-columns: minmax(0, 1fr); } }
 
 /* Signal strip divider */
 .signal { position: relative; padding-top: var(--sec-gap); }
@@ -995,13 +1000,22 @@ img { display: block; }
 .how summary .i { transition: rotate 0.25s; color: var(--muted); }
 .how[open] summary .i { rotate: 180deg; }
 .how .body { padding: 0 1rem 1rem; }
-.how code {
+.how .body > code {
   display: block;
   font-family: var(--font-mono);
   font-size: 0.9rem;
   overflow-x: auto;
   white-space: nowrap;
   padding-bottom: 0.25rem;
+}
+.how p code {
+  display: inline;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  white-space: normal;
+  padding: 0.08rem 0.32rem;
+  border-radius: 4px;
+  background: var(--bg-2);
 }
 .how p { margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; }
 .tools { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.55rem; }
@@ -1557,9 +1571,9 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
   <div class="in top-in">
     <a class="mark" href="#top" aria-label="Dr. Prajwal Acharya, back to top">PA</a>
     <nav class="links" aria-label="Sections">
+      <a href="#cdm-project">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
-      <a href="#project">Project</a>
       <a href="#experience">Experience</a>
       <a href="#publication">Publication</a>
       <a href="#guides">Guides</a>
@@ -1653,18 +1667,18 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
       <div class="hero-copy">
         <p class="status rise" style="--d:0"><span class="dot" aria-hidden="true"></span>Actively seeking entry-level roles · Bengaluru or remote</p>
         <h1 class="rise" style="--d:1"><span>Dr. Prajwal</span><span class="acc">Acharya</span></h1>
-        <p class="role rise" style="--d:2">Pharm.D graduate seeking entry-level Clinical Data Associate and Clinical Data Analyst roles.</p>
+        <p class="role rise" style="--d:2">Pharm.D graduate seeking entry-level Clinical Data Management and Clinical Data Analyst roles.</p>
         <div class="targets rise" style="--d:3">
           <span class="mono tl">Target Entry-Level Roles</span>
           <div class="targets-row">
-            <span class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Clinical Data Associate</span>
+            <span class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Clinical Data Management</span>
             <span class="pill"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Clinical Data Analyst</span>
           </div>
         </div>
-        <p class="about rise" style="--d:3">Pharm.D graduate with hospital internship experience auditing inpatient prescriptions, verifying EHR discharge summaries, and tracking clinical discrepancies. Prepared for entry-level Clinical Data Management (CDM), Clinical Data Associate, and Clinical Data Analyst roles through hands-on data collection, cleaning, validation, and analysis in Excel, Google Sheets, SQL, Python, and Power BI.</p>
+        <p class="about rise" style="--d:3">Pharm.D graduate with hospital internship experience auditing inpatient prescriptions, verifying EHR discharge summaries, and tracking clinical discrepancies. Prepared for entry-level Clinical Data Management (CDM), Clinical Data Associate, and Clinical Data Analyst roles through hands-on edit checks, external lab reconciliation, query management, data cleaning, and analysis in Excel, Google Sheets, SQL, Python, and Power BI.</p>
         <div class="cta rise" style="--d:4">
           <a class="btn primary down" href="./Prajwal_Acharya_Clinical_Data_Resume.pdf" download>Download resume <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>
-          <a class="btn down" href="#project">View project <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
+          <a class="btn down" href="#cdm-project">View projects <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
           <a class="btn" href="#contact">Get in touch <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </div>
@@ -1677,129 +1691,140 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
     <div class="in">
       <ul class="stats">
         <li class="stat rise" style="--d:5"><span class="num" data-count="421332">421,332</span><span class="lbl">FDA FAERS reports cleaned and analyzed</span></li>
-        <li class="stat rise" style="--d:6"><span class="num" data-count="130">130</span><span class="lbl">patients in the KDIGO blood-pressure audit</span></li>
-        <li class="stat rise" style="--d:7"><span class="num" data-count="134">134</span><span class="lbl">prescription audits a month at Manipal Hospitals (50 inpatient, 84 outpatient)</span></li>
+        <li class="stat rise" style="--d:6"><span class="num" data-count="72889">72,889</span><span class="lbl">EDC records validated &amp; lab-reconciled (simulated)</span></li>
+        <li class="stat rise" style="--d:7"><span class="num" data-count="130">130</span><span class="lbl">patients in the KDIGO blood-pressure audit</span></li>
+        <li class="stat rise" style="--d:8"><span class="num" data-count="134">134</span><span class="lbl">prescription audits a month at Manipal Hospitals</span></li>
       </ul>
       <ul class="toolstrip reveal" aria-label="Tools and standards">
-        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><span><span class="tname">Excel</span><span class="tsub">XLOOKUP, VLOOKUP, Pivot Tables</span></span></li>
-        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span><span><span class="tname">SQL</span><span class="tsub">MySQL</span></span></li>
-        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span><span class="tname">Python</span><span class="tsub">Pandas</span></span></li>
-        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span><span><span class="tname">Power BI</span><span class="tsub">Dashboards</span></span></li>
-        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span><span class="tname">ICH-GCP</span><span class="tsub">E6(R3)</span></span></li>
-        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span><span><span class="tname">21 CFR Part 11</span><span class="tsub">Electronic records</span></span></li>
-        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></span><span><span class="tname">CDISC</span><span class="tsub">CDASH, SDTM, ADaM (foundational)</span></span></li>
-        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h6M9 11h4"/></svg></span><span><span class="tname">MedDRA</span><span class="tsub">Coding (foundational)</span></span></li>
+        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><span><span class="tname">Excel</span><span class="tsub">XLOOKUP, COUNTIF, PivotTables</span></span></li>
+        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span><span><span class="tname">SQL</span><span class="tsub">MySQL, Joins, PRR</span></span></li>
+        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span><span class="tname">Python</span><span class="tsub">Pandas, NumPy, SciPy</span></span></li>
+        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span><span><span class="tname">Power BI</span><span class="tsub">Safety &amp; KPI Dashboards</span></span></li>
+        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span><span class="tname">ICH-GCP</span><span class="tsub">E6(R3) &middot; Query Writing</span></span></li>
+        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span><span><span class="tname">21 CFR Part 11</span><span class="tsub">Electronic records &amp; ALCOA+</span></span></li>
+        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></span><span><span class="tname">CDISC</span><span class="tsub">Study Day, CDASH, SDTM</span></span></li>
+        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h6M9 11h4"/></svg></span><span><span class="tname">Lab Recon &amp; AE</span><span class="tsub">Edit checks, MedDRA (foundational)</span></span></li>
       </ul>
     </div>
   </section>
 
-  <!-- Skills section -->
-  <section class="sec" id="skills">
+  <!-- Featured CDM & Lab Reconciliation project section -->
+  <section class="sec" id="cdm-project">
     <div class="in">
       <header class="sec-head reveal">
         <div class="sec-head-copy">
-          <p class="eyebrow">Data dictionary</p>
-          <h2>Tools, methods and clinical practice</h2>
+          <p class="eyebrow">Independent portfolio project &middot; Simulated Clinical Trial</p>
+          <h2>Clinical Data Management &amp; Lab Reconciliation</h2>
+          <p class="sub">Executed end-to-end clinical data cleaning, edit-check validation, external central-lab reconciliation, dictionary-based AE coding, query management, and KPI reporting across 72,889 EDC records (1,700 unique subjects, 24 active sites) in Microsoft Excel. Simulated training dataset; no real patient or sponsor data.</p>
         </div>
         <svg class="sec-bg-art skills-bg mobile-motion" viewBox="0 0 340 150" aria-hidden="true">
-          <circle class="skills-orbit" cx="170" cy="76" r="56"/>
-          <path class="skills-link" d="M 102,35 L 133,57 M 238,35 L 207,57 M 102,117 L 133,95 M 238,117 L 207,95"/>
-          <rect class="skills-node" x="18" y="19" width="84" height="32" rx="8"/>
-          <rect class="skills-node" x="238" y="19" width="84" height="32" rx="8"/>
-          <rect class="skills-node" x="18" y="101" width="84" height="32" rx="8"/>
-          <rect class="skills-node" x="238" y="101" width="84" height="32" rx="8"/>
-          <text class="skills-label" x="60" y="39" text-anchor="middle">ANALYTICS</text>
-          <text class="skills-label" x="280" y="39" text-anchor="middle">DATA SYSTEMS</text>
-          <text class="skills-label" x="60" y="121" text-anchor="middle">CLINICAL</text>
-          <text class="skills-label" x="280" y="121" text-anchor="middle">STANDARDS</text>
-          <circle class="skills-pulse" cx="170" cy="76" r="24"/>
-          <circle class="skills-core" cx="170" cy="76" r="20"/>
-          <path d="M 161,69 C 161,65 179,65 179,69 V 83 C 179,87 161,87 161,83 Z M 161,69 C 161,73 179,73 179,69 M 161,76 C 161,80 179,80 179,76"
-            fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+          <path class="audit-line" d="M 28,110 L 106,58 L 194,88 L 284,36"/>
+          <circle class="audit-node" cx="28" cy="110" r="8"/>
+          <circle class="audit-node" cx="106" cy="58" r="8" style="animation-delay:0.8s"/>
+          <circle class="audit-node" cx="194" cy="88" r="8" style="animation-delay:1.6s"/>
+          <circle class="audit-node" cx="284" cy="36" r="8" style="animation-delay:2.4s"/>
+          <text class="skills-label" x="28" y="134" text-anchor="middle">CHECK</text>
+          <text class="skills-label" x="106" y="83" text-anchor="middle">RECON</text>
+          <text class="skills-label" x="194" y="112" text-anchor="middle">QUERY</text>
+          <text class="skills-label" x="284" y="60" text-anchor="middle">KPI</text>
         </svg>
       </header>
-      <div class="grid2 even eq">
-        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Technical and analytics</h3><div class="chips"><span class="pill">Microsoft Excel (XLOOKUP, VLOOKUP, Pivot Tables, Nested IF)</span><span class="pill">Google Sheets</span><span class="pill">SQL (MySQL)</span><span class="pill">Python (Pandas, NumPy, SciPy)</span><span class="pill">Power BI</span><span class="pill">Data validation</span><span class="pill">Data cleaning</span><span class="pill">Biostatistics</span><span class="pill">Disproportionality analysis (PRR)</span></div></div>
-        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Clinical data management</h3><div class="chips"><span class="pill">Case Report Form (CRF) design</span><span class="pill">Clinical data collection &amp; entry</span><span class="pill">Source record review</span><span class="pill">Query management</span><span class="pill">Database lock</span><span class="pill">Source data verification (SDV)</span><span class="pill">EDC systems (foundational)</span><span class="pill">Computer system validation (CSV)</span></div></div>
-        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Standards and regulatory</h3><div class="chips"><span class="pill">ICH-GCP E6(R3)</span><span class="pill">ALCOA+ data integrity</span><span class="pill">21 CFR Part 11</span><span class="pill">CDISC (CDASH, SDTM, ADaM; foundational)</span><span class="pill">MedDRA coding (foundational)</span></div></div>
-        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg>Clinical pharmacy</h3><div class="chips"><span class="pill">Prescription auditing</span><span class="pill">Medication error identification</span><span class="pill">Drug interaction review</span><span class="pill">Antimicrobial stewardship</span><span class="pill">ADR reporting</span></div></div>
+
+      <div class="reveal">
+        <button class="shot" id="open-cdm-shot" type="button" aria-label="Enlarge the Excel CDM Study Dashboard screenshot">
+          <span class="shot-bar mono"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Excel CDM dashboard &middot; simulated trial<span class="expand">Enlarge <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
+          <img src="https://raw.githubusercontent.com/Prajwal-1205-code/cdm-lab-reconciliation-excel/main/dashboard.png" width="1800" height="960" alt="Excel Clinical Trial CDM Study Dashboard showing 1,700 unique subjects, 24 active sites, 72,889 total EDC records, 97.6% lab match rate, 100% AE coding rate, 3 open representative queries, top data quality issues, lab reconciliation mismatches, and query status." onerror="this.onerror=null;this.src='https://placehold.co/1800x960/EEF2F6/0F4C81?text=CDM+Study+Dashboard'">
+        </button>
       </div>
-    </div>
-  </section>
 
-  <!-- Education & certifications section -->
-  <section class="sec" id="education">
-    <div class="in">
-      <header class="sec-head reveal">
-        <div class="sec-head-copy">
-          <p class="eyebrow">Qualifications and training</p>
-          <h2>Pharm.D and clinical data training</h2>
-        </div>
-        <svg class="sec-bg-art edu-bg mobile-motion" viewBox="0 0 320 150" aria-hidden="true">
-          <path class="audit-line" d="M28 105 C68 105 76 77 112 77 S164 92 202 72 S250 46 292 38"/>
-          <circle class="audit-node" cx="28" cy="105" r="8"/>
-          <circle class="audit-node" cx="112" cy="77" r="8" style="animation-delay:0.8s"/>
-          <circle class="audit-node" cx="202" cy="72" r="8" style="animation-delay:1.6s"/>
-          <circle class="audit-node" cx="292" cy="38" r="8" style="animation-delay:2.4s"/>
-          <text class="skills-label" x="28" y="130" text-anchor="middle">2021</text>
-          <text class="skills-label" x="112" y="102" text-anchor="middle">2023</text>
-          <text class="skills-label" x="202" y="97" text-anchor="middle">2025</text>
-          <text class="skills-label" x="292" y="63" text-anchor="middle">2026</text>
-        </svg>
-      </header>
-      <div class="grid2 even eq">
-        <article class="panel edu lift reveal">
-          <h3>Degree</h3>
-          <p class="org" style="margin-top:0;color:var(--ink);font-family:var(--font-display);font-weight:600;font-size:1.35rem;line-height:1.2">Doctor of Pharmacy (Pharm.D)</p>
-          <p class="org">Srinivas College of Pharmacy, Mangaluru</p>
-          <div class="meta"><span class="date mono">2021 – 2026</span><span class="date mono">Aggregate 77.95%</span></div>
-          <p class="org coursework">Coursework: Biostatistics and Research Methodology, Clinical Research, Pharmacoepidemiology and Pharmacoeconomics.</p>
+      <div class="grid2 eq">
+        <div class="panel flow-card reveal">
+          <h3>Study scope &amp; validation summary</h3>
+          <ol class="flowv">
+            <li><span class="n" data-count="72889">72,889</span><span class="l">total EDC records across Subjects, Visits, AE, and Labs</span></li>
+            <li><span class="n" data-count="1700">1,700</span><span class="l">unique subjects across 24 active sites (6 duplicates flagged)</span></li>
+          </ol>
+          <div class="minis">
+            <div class="mini"><span class="n">97.6%</span><span class="l">lab match rate (55,489 / 56,842)</span></div>
+            <div class="mini"><span class="n" data-count="270">270</span><span class="l">visit-window breaches (no Day 0)</span></div>
+            <div class="mini warn"><span class="n" data-count="61">61</span><span class="l">conflicting lab dupes (220 total)</span></div>
+            <div class="mini"><span class="n" data-count="3212">3,212</span><span class="l">AEs coded via dictionary</span></div>
+          </div>
           <div class="viz-box" aria-hidden="true">
-            <div class="viz-head mono"><span>Clinical-to-data pathway</span><span class="tag">6 yrs</span></div>
-            <svg class="viz-svg" viewBox="0 0 424 106" focusable="false">
-              <line class="wire-acc" x1="32" y1="30" x2="388" y2="30"/>
-              <circle class="node" cx="32" cy="30" r="8"/>
-              <circle fill="var(--accent)" cx="32" cy="30" r="3"/>
-              <text class="t-sub" x="32" y="14" text-anchor="middle">YR 1–4</text>
-              <text class="t-main" x="32" y="55" text-anchor="middle">Foundations</text>
-              <text class="t-sub" x="32" y="69" text-anchor="middle">Pharmacology</text>
-              <text class="t-sub" x="32" y="81" text-anchor="middle">&amp; Biostats</text>
+            <div class="viz-head mono"><span>CDM workflow pipeline</span><span class="tag">6 stages</span></div>
+            <svg class="viz-svg" viewBox="0 0 380 142" focusable="false">
+              <rect class="node" x="4" y="6" width="108" height="48" rx="9"/>
+              <text class="t-sub" x="14" y="21">01 &middot; RECEIPT</text>
+              <text class="t-main" x="14" y="36">Control Totals</text>
+              <text class="t-sub" x="14" y="48">Health check</text>
 
-              <circle class="node" cx="150" cy="30" r="8"/>
-              <circle fill="var(--accent)" cx="150" cy="30" r="3"/>
-              <text class="t-sub" x="150" y="14" text-anchor="middle">YR 5</text>
-              <text class="t-main" x="150" y="55" text-anchor="middle">Clerkship</text>
-              <text class="t-sub" x="150" y="69" text-anchor="middle">Chart reviews</text>
-              <text class="t-sub" x="150" y="81" text-anchor="middle">&amp; CKD audit</text>
+              <path class="wire" d="M112 30 H134"/>
+              <polyline class="wire-acc" points="130,26 135,30 130,34"/>
 
-              <circle class="node" cx="268" cy="30" r="8"/>
-              <circle fill="var(--accent)" cx="268" cy="30" r="3"/>
-              <text class="t-sub" x="268" y="14" text-anchor="middle">YR 6</text>
-              <text class="t-main" x="268" y="55" text-anchor="middle">Internship</text>
-              <text class="t-sub" x="268" y="69" text-anchor="middle">Manipal &amp;</text>
-              <text class="t-sub" x="268" y="81" text-anchor="middle">Srinivas wards</text>
+              <rect class="node-acc" x="136" y="6" width="108" height="48" rx="9"/>
+              <text class="t-acc" x="146" y="21">02 &middot; VALIDATE</text>
+              <text class="t-main" x="146" y="36">Edit Checks</text>
+              <text class="t-sub" x="146" y="48">4 EDC domains</text>
 
-              <circle class="node-acc" cx="388" cy="30" r="9"/>
-              <circle fill="var(--ok)" cx="388" cy="30" r="4"/>
-              <text class="t-acc" x="388" y="14" text-anchor="middle">2026</text>
-              <text class="t-main" x="388" y="55" text-anchor="middle">Graduate</text>
-              <text class="t-acc" x="388" y="69" text-anchor="middle">Seeking</text>
-              <text class="t-acc" x="388" y="81" text-anchor="middle">Clinical</text>
-              <text class="t-acc" x="388" y="93" text-anchor="middle">Data Roles</text>
+              <path class="wire" d="M244 30 H266"/>
+              <polyline class="wire-acc" points="262,26 267,30 262,34"/>
+
+              <rect class="node-flag" x="268" y="6" width="108" height="48" rx="9"/>
+              <text class="t-flag" x="278" y="21">03 &middot; RECONCILE</text>
+              <text class="t-main" x="278" y="36">Vendor Labs</text>
+              <text class="t-sub" x="278" y="48">Bidirectional</text>
+
+              <path class="wire" d="M322 54 V82"/>
+              <polyline class="wire-acc" points="318,78 322,83 326,78"/>
+
+              <rect class="node-acc" x="268" y="84" width="108" height="48" rx="9"/>
+              <text class="t-acc" x="278" y="99">04 &middot; CODE</text>
+              <text class="t-main" x="278" y="114">AE Dictionary</text>
+              <text class="t-sub" x="278" y="126">PT &amp; SOC lookup</text>
+
+              <path class="wire" d="M268 108 H246"/>
+              <polyline class="wire-acc" points="250,104 245,108 250,112"/>
+
+              <rect class="node" x="136" y="84" width="108" height="48" rx="9"/>
+              <text class="t-sub" x="146" y="99">05 &middot; QUERY</text>
+              <text class="t-main" x="146" y="114">Query Log</text>
+              <text class="t-sub" x="146" y="126">Status &amp; aging</text>
+
+              <path class="wire" d="M136 108 H114"/>
+              <polyline class="wire-acc" points="118,104 113,108 118,112"/>
+
+              <rect class="node" x="4" y="84" width="108" height="48" rx="9"/>
+              <text class="t-sub" x="14" y="99">06 &middot; REPORT</text>
+              <text class="t-main" x="14" y="114">KPI Dashboard</text>
+              <text class="t-sub" x="14" y="126">Linked charts</text>
             </svg>
           </div>
-        </article>
-        <div class="panel lift reveal">
-          <h3>Certifications</h3>
-          <ul class="certs">
-            <li><span class="t">Clinical Data Management</span><span class="s">Great Learning · <a class="cv" href="https://www.mygreatlearning.com/certificate/KVKHQMQY" target="_blank" rel="noopener">Verify</a></span><span class="date mono">Dec 2026</span></li>
-            <li><span class="t">Introduction to Data Management for Clinical Research Studies</span><span class="s">The Global Health Network</span><span class="date mono">Dec 2026</span></li>
-            <li><span class="t">ICH Good Clinical Practice E6(R3)</span><span class="s">The Global Health Network</span><span class="date mono">Nov 2026</span></li>
-            <li><span class="t">Python for Health Sciences and Healthcare</span><span class="s">LinkedIn Learning · <a class="cv" href="https://www.linkedin.com/learning/certificates/bdc7c55d20148380c996a11e66a3743291f73449ca470bdbd83605e2eb365136/" target="_blank" rel="noopener">Verify</a></span><span class="date mono">Nov 2026</span></li>
-            <li><span class="t">SQL for Healthcare Professionals</span><span class="s">LinkedIn Learning · <a class="cv" href="https://www.linkedin.com/learning/certificates/b382eb8093450d64e61a0a44b7bd5d8a5943efd8e4e2abb8f26610f2c6e7ad33/" target="_blank" rel="noopener">Verify</a></span><span class="date mono">Aug 2026</span></li>
-            <li><span class="t">Top 10 Skills for Healthcare Data Analysts</span><span class="s">LinkedIn Learning · <a class="cv" href="https://www.linkedin.com/learning/certificates/be7af6ba302eac6bbeea38a8fb44d00becc0668a2e0247dd0b779e2821fb51c3/" target="_blank" rel="noopener">Verify</a></span><span class="date mono">Aug 2026</span></li>
-          </ul>
         </div>
+
+        <div class="panel reveal">
+          <h3>Discrepancy &amp; reconciliation highlights</h3>
+          <ol class="signals" id="cdm-signals">
+            <li class="lead" style="--w:100%;--i:0"><div class="srow"><span class="sname">Lab date mismatches</span><span class="sval">760</span></div><div class="track"><span class="fill"></span></div><p class="smeta">EDC vs. central-lab vendor transfer <span class="flagchip mono">Top exception</span></p></li>
+            <li style="--w:62.5%;--i:1"><div class="srow"><span class="sname">Lab value mismatches</span><span class="sval">475</span></div><div class="track"><span class="fill"></span></div><p class="smeta">Includes unit-reporting gaps (e.g., mg/dL vs. &micro;mol/L)</p></li>
+            <li style="--w:35.5%;--i:2"><div class="srow"><span class="sname">Visits out of window</span><span class="sval">270</span></div><div class="track"><span class="fill"></span></div><p class="smeta">Flagged via CDISC Study Day (no Day 0) after fixing 133 text dates</p></li>
+            <li style="--w:28.9%;--i:3"><div class="srow"><span class="sname">Lab duplicate records</span><span class="sval">220</span></div><div class="track"><span class="fill"></span></div><p class="smeta">159 exact repeats + 61 conflicting duplicate values</p></li>
+            <li style="--w:15.5%;--i:4"><div class="srow"><span class="sname">Missing in Vendor (EDC-only)</span><span class="sval">118</span></div><div class="track"><span class="fill"></span></div><p class="smeta">Present in EDC (56,842 rows); absent from central-lab transfer</p></li>
+            <li style="--w:14.2%;--i:5"><div class="srow"><span class="sname">Missing in EDC (Vendor-only)</span><span class="sval">108</span></div><div class="track"><span class="fill"></span></div><p class="smeta">Present in central-lab transfer (56,612 rows); absent from EDC</p></li>
+          </ol>
+          <p class="note"><strong>Key real-world catches:</strong> Switching from a 4-part to a 3-part lab key exposed 61 conflicting duplicate results; a Creatinine mismatch (88 vs. 0.99) proved clinically identical across units (&micro;mol/L vs. mg/dL, &times; 88.4); and 18 true orphan labs were isolated after fixing 7 spacing/case mismatches. Three representative ICH-GCP E6(R3) queries (<em>Missing ICF Date</em>, <em>Orphan Lab</em>, <em>Lab Unit Mismatch</em>) were drafted with automated status and aging tracking.</p>
+          <details class="how">
+            <summary>How reconciliation &amp; Study Day logic were implemented <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="body">
+              <code>=IF(OR(L2="",M2=""),"Missing",IF(L2&gt;=M2,(L2-M2)+1,L2-M2))</code>
+              <p>Implements CDISC Study Day convention (Day 1 = 1, Screening dates negative, no Day 0) on locale-proof cleaned visit dates. Lab reconciliation used a 3-part key (<code>SubjectID + VisitName + TestName</code>) with bidirectional <code>COUNTIF</code> checks covering all 56,842 EDC and 56,612 Vendor rows.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="tools reveal">
+        <span class="pill">Microsoft Excel (XLOOKUP, COUNTIF, SUMPRODUCT)</span><span class="pill">PivotTables</span><span class="pill">Discrepancy Management</span><span class="pill">CDISC Study Day</span><span class="pill">ICH-GCP E6(R3)</span>
+        <a class="btn" href="https://github.com/Prajwal-1205-code/cdm-lab-reconciliation-excel" target="_blank" rel="noopener">Workbook &amp; dashboard on GitHub <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
   </section>
@@ -1927,6 +1952,117 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
       <div class="tools reveal">
         <span class="pill">Python (pandas, SQLAlchemy)</span><span class="pill">MySQL</span><span class="pill">SQL</span><span class="pill">Excel</span><span class="pill">Power BI</span>
         <a class="btn" href="https://github.com/Prajwal-1205-code/metformin-safety-review" target="_blank" rel="noopener">Code and dashboard on GitHub <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills section -->
+  <section class="sec" id="skills">
+    <div class="in">
+      <header class="sec-head reveal">
+        <div class="sec-head-copy">
+          <p class="eyebrow">Data dictionary</p>
+          <h2>Tools, methods and clinical practice</h2>
+        </div>
+        <svg class="sec-bg-art skills-bg mobile-motion" viewBox="0 0 340 150" aria-hidden="true">
+          <circle class="skills-orbit" cx="170" cy="76" r="56"/>
+          <path class="skills-link" d="M 102,35 L 133,57 M 238,35 L 207,57 M 102,117 L 133,95 M 238,117 L 207,95"/>
+          <rect class="skills-node" x="18" y="19" width="84" height="32" rx="8"/>
+          <rect class="skills-node" x="238" y="19" width="84" height="32" rx="8"/>
+          <rect class="skills-node" x="18" y="101" width="84" height="32" rx="8"/>
+          <rect class="skills-node" x="238" y="101" width="84" height="32" rx="8"/>
+          <text class="skills-label" x="60" y="39" text-anchor="middle">ANALYTICS</text>
+          <text class="skills-label" x="280" y="39" text-anchor="middle">DATA SYSTEMS</text>
+          <text class="skills-label" x="60" y="121" text-anchor="middle">CLINICAL</text>
+          <text class="skills-label" x="280" y="121" text-anchor="middle">STANDARDS</text>
+          <circle class="skills-pulse" cx="170" cy="76" r="24"/>
+          <circle class="skills-core" cx="170" cy="76" r="20"/>
+          <path d="M 161,69 C 161,65 179,65 179,69 V 83 C 179,87 161,87 161,83 Z M 161,69 C 161,73 179,73 179,69 M 161,76 C 161,80 179,80 179,76"
+            fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </header>
+      <div class="grid2 even eq">
+        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Technical and analytics</h3><div class="chips"><span class="pill">Microsoft Excel (XLOOKUP, COUNTIF, SUMPRODUCT, PivotTables, Nested IF)</span><span class="pill">Google Sheets</span><span class="pill">SQL (MySQL)</span><span class="pill">Python (Pandas, NumPy, SciPy)</span><span class="pill">Power BI</span><span class="pill">Data validation</span><span class="pill">Data cleaning</span><span class="pill">Biostatistics</span><span class="pill">Disproportionality analysis (PRR)</span></div></div>
+        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Clinical data management</h3><div class="chips"><span class="pill">Case Report Form (CRF) design</span><span class="pill">Clinical data collection &amp; entry</span><span class="pill">Source record review</span><span class="pill">Edit checks</span><span class="pill">External lab reconciliation</span><span class="pill">Discrepancy management</span><span class="pill">Query management &amp; aging</span><span class="pill">Database lock</span><span class="pill">Source data verification (SDV)</span><span class="pill">EDC systems (foundational)</span><span class="pill">Computer system validation (CSV)</span></div></div>
+        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Standards and regulatory</h3><div class="chips"><span class="pill">ICH-GCP E6(R3)</span><span class="pill">ALCOA+ data integrity</span><span class="pill">21 CFR Part 11</span><span class="pill">CDISC (Study Day, CDASH, SDTM, ADaM; foundational)</span><span class="pill">MedDRA coding (foundational)</span></div></div>
+        <div class="panel lift reveal"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg>Clinical pharmacy</h3><div class="chips"><span class="pill">Prescription auditing</span><span class="pill">Medication error identification</span><span class="pill">Drug interaction review</span><span class="pill">Antimicrobial stewardship</span><span class="pill">ADR reporting</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & certifications section -->
+  <section class="sec" id="education">
+    <div class="in">
+      <header class="sec-head reveal">
+        <div class="sec-head-copy">
+          <p class="eyebrow">Qualifications and training</p>
+          <h2>Pharm.D and clinical data training</h2>
+        </div>
+        <svg class="sec-bg-art edu-bg mobile-motion" viewBox="0 0 320 150" aria-hidden="true">
+          <path class="audit-line" d="M28 105 C68 105 76 77 112 77 S164 92 202 72 S250 46 292 38"/>
+          <circle class="audit-node" cx="28" cy="105" r="8"/>
+          <circle class="audit-node" cx="112" cy="77" r="8" style="animation-delay:0.8s"/>
+          <circle class="audit-node" cx="202" cy="72" r="8" style="animation-delay:1.6s"/>
+          <circle class="audit-node" cx="292" cy="38" r="8" style="animation-delay:2.4s"/>
+          <text class="skills-label" x="28" y="130" text-anchor="middle">2021</text>
+          <text class="skills-label" x="112" y="102" text-anchor="middle">2023</text>
+          <text class="skills-label" x="202" y="97" text-anchor="middle">2025</text>
+          <text class="skills-label" x="292" y="63" text-anchor="middle">2026</text>
+        </svg>
+      </header>
+      <div class="grid2 even eq">
+        <article class="panel edu lift reveal">
+          <h3>Degree</h3>
+          <p class="org" style="margin-top:0;color:var(--ink);font-family:var(--font-display);font-weight:600;font-size:1.35rem;line-height:1.2">Doctor of Pharmacy (Pharm.D)</p>
+          <p class="org">Srinivas College of Pharmacy, Mangaluru</p>
+          <div class="meta"><span class="date mono">2021 – 2026</span><span class="date mono">Aggregate 77.95%</span></div>
+          <p class="org coursework">Coursework: Biostatistics and Research Methodology, Clinical Research, Pharmacoepidemiology and Pharmacoeconomics.</p>
+          <div class="viz-box" aria-hidden="true">
+            <div class="viz-head mono"><span>Clinical-to-data pathway</span><span class="tag">6 yrs</span></div>
+            <svg class="viz-svg" viewBox="0 0 424 106" focusable="false">
+              <line class="wire-acc" x1="32" y1="30" x2="388" y2="30"/>
+              <circle class="node" cx="32" cy="30" r="8"/>
+              <circle fill="var(--accent)" cx="32" cy="30" r="3"/>
+              <text class="t-sub" x="32" y="14" text-anchor="middle">YR 1–4</text>
+              <text class="t-main" x="32" y="55" text-anchor="middle">Foundations</text>
+              <text class="t-sub" x="32" y="69" text-anchor="middle">Pharmacology</text>
+              <text class="t-sub" x="32" y="81" text-anchor="middle">&amp; Biostats</text>
+
+              <circle class="node" cx="150" cy="30" r="8"/>
+              <circle fill="var(--accent)" cx="150" cy="30" r="3"/>
+              <text class="t-sub" x="150" y="14" text-anchor="middle">YR 5</text>
+              <text class="t-main" x="150" y="55" text-anchor="middle">Clerkship</text>
+              <text class="t-sub" x="150" y="69" text-anchor="middle">Chart reviews</text>
+              <text class="t-sub" x="150" y="81" text-anchor="middle">&amp; CKD audit</text>
+
+              <circle class="node" cx="268" cy="30" r="8"/>
+              <circle fill="var(--accent)" cx="268" cy="30" r="3"/>
+              <text class="t-sub" x="268" y="14" text-anchor="middle">YR 6</text>
+              <text class="t-main" x="268" y="55" text-anchor="middle">Internship</text>
+              <text class="t-sub" x="268" y="69" text-anchor="middle">Manipal &amp;</text>
+              <text class="t-sub" x="268" y="81" text-anchor="middle">Srinivas wards</text>
+
+              <circle class="node-acc" cx="388" cy="30" r="9"/>
+              <circle fill="var(--ok)" cx="388" cy="30" r="4"/>
+              <text class="t-acc" x="388" y="14" text-anchor="middle">2026</text>
+              <text class="t-main" x="388" y="55" text-anchor="middle">Graduate</text>
+              <text class="t-acc" x="388" y="69" text-anchor="middle">Seeking</text>
+              <text class="t-acc" x="388" y="81" text-anchor="middle">Clinical</text>
+              <text class="t-acc" x="388" y="93" text-anchor="middle">Data Roles</text>
+            </svg>
+          </div>
+        </article>
+        <div class="panel lift reveal">
+          <h3>Certifications</h3>
+          <ul class="certs">
+            <li><span class="t">Clinical Data Management</span><span class="s">Great Learning · <a class="cv" href="https://www.mygreatlearning.com/certificate/KVKHQMQY" target="_blank" rel="noopener">Verify</a></span><span class="date mono">Dec 2026</span></li>
+            <li><span class="t">Introduction to Data Management for Clinical Research Studies</span><span class="s">The Global Health Network</span><span class="date mono">Dec 2026</span></li>
+            <li><span class="t">ICH Good Clinical Practice E6(R3)</span><span class="s">The Global Health Network</span><span class="date mono">Nov 2026</span></li>
+            <li><span class="t">Python for Health Sciences and Healthcare</span><span class="s">LinkedIn Learning · <a class="cv" href="https://www.linkedin.com/learning/certificates/bdc7c55d20148380c996a11e66a3743291f73449ca470bdbd83605e2eb365136/" target="_blank" rel="noopener">Verify</a></span><span class="date mono">Nov 2026</span></li>
+            <li><span class="t">SQL for Healthcare Professionals</span><span class="s">LinkedIn Learning · <a class="cv" href="https://www.linkedin.com/learning/certificates/b382eb8093450d64e61a0a44b7bd5d8a5943efd8e4e2abb8f26610f2c6e7ad33/" target="_blank" rel="noopener">Verify</a></span><span class="date mono">Aug 2026</span></li>
+            <li><span class="t">Top 10 Skills for Healthcare Data Analysts</span><span class="s">LinkedIn Learning · <a class="cv" href="https://www.linkedin.com/learning/certificates/be7af6ba302eac6bbeea38a8fb44d00becc0668a2e0247dd0b779e2821fb51c3/" target="_blank" rel="noopener">Verify</a></span><span class="date mono">Aug 2026</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -2182,12 +2318,17 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
 </main>
 
 <footer>
-  <div class="in foot mono"><span>Dr. Prajwal Acharya</span><span>Siddapura, Kundapura, Karnataka</span><span>Last updated 16 Dec 2026</span></div>
+  <div class="in foot mono"><span>Dr. Prajwal Acharya</span><span>Siddapura, Kundapura, Karnataka</span><span>Last updated 21 Dec 2026</span></div>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Dashboard screenshot, enlarged">
   <div class="lb-top mono"><span>Power BI dashboard</span><button class="lb-x" id="lb-x" type="button">Close</button></div>
   <div class="lb-scroll"><img src="./dashboard.webp" width="1800" height="1041" alt="Power BI dashboard of metformin adverse event reports with KPI tiles, a reactions chart and a PRR table." onerror="this.onerror=null;this.src='https://placehold.co/1800x1041/EEF2F6/0F4C81?text=Power+BI+Dashboard+Preview'"></div>
+</dialog>
+
+<dialog class="lb" id="lb-cdm" aria-label="Excel CDM Dashboard screenshot, enlarged">
+  <div class="lb-top mono"><span>Excel CDM Study Dashboard</span><button class="lb-x" id="lb-cdm-x" type="button">Close</button></div>
+  <div class="lb-scroll"><img src="https://raw.githubusercontent.com/Prajwal-1205-code/cdm-lab-reconciliation-excel/main/dashboard.png" width="1800" height="960" alt="Excel Clinical Trial CDM Study Dashboard with KPI cards, top data quality issues, lab reconciliation mismatches, and query status." onerror="this.onerror=null;this.src='https://placehold.co/1800x960/EEF2F6/0F4C81?text=CDM+Study+Dashboard'"></div>
 </dialog>
 
 <script>
@@ -2272,6 +2413,7 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
     var links = [].slice.call(document.querySelectorAll('.links a'));
     var map = {};
     links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    if (map['cdm-project']) map['project'] = map['cdm-project'];
     var spy = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
@@ -2297,8 +2439,9 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
     }, { threshold: 0.6 });
     [].forEach.call(document.querySelectorAll('[data-count]'), function (n) { cio.observe(n); });
 
-    var sig = document.getElementById('signals');
-    if (sig) {
+    ['signals', 'cdm-signals'].forEach(function (sid) {
+      var sig = document.getElementById(sid);
+      if (!sig) return;
       var sio = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
           if (e.isIntersecting) {
@@ -2308,16 +2451,18 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
         });
       }, { threshold: 0.3 });
       sio.observe(sig);
-    }
+    });
   }
 
-  /* Dashboard image lightbox */
-  var lb = document.getElementById('lb'), openBtn = document.getElementById('open-shot'), closeBtn = document.getElementById('lb-x');
-  if (lb && openBtn) {
-    openBtn.addEventListener('click', function () { try { lb.showModal(); } catch (e) {} });
-    if (closeBtn) closeBtn.addEventListener('click', function () { lb.close(); });
-    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
-  }
+  /* Dashboard image lightboxes */
+  [['lb', 'open-shot', 'lb-x'], ['lb-cdm', 'open-cdm-shot', 'lb-cdm-x']].forEach(function (cfg) {
+    var lb = document.getElementById(cfg[0]), openBtn = document.getElementById(cfg[1]), closeBtn = document.getElementById(cfg[2]);
+    if (lb && openBtn) {
+      openBtn.addEventListener('click', function () { try { lb.showModal(); } catch (e) {} });
+      if (closeBtn) closeBtn.addEventListener('click', function () { lb.close(); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+    }
+  });
 
   /* Copy email with execCommand fallback for iframe compatibility */
   var btn = document.getElementById('copy-email'), lbl = document.getElementById('copy-label'), out = document.getElementById('copy-status'), em = document.getElementById('email'), timer;
