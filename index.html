@@ -1693,16 +1693,16 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
         <li class="stat rise" style="--d:5"><span class="num" data-count="421332">421,332</span><span class="lbl">FDA FAERS reports cleaned and analyzed</span></li>
         <li class="stat rise" style="--d:6"><span class="num" data-count="72889">72,889</span><span class="lbl">EDC rows validated &amp; lab-reconciled (simulated)</span></li>
         <li class="stat rise" style="--d:7"><span class="num" data-count="130">130</span><span class="lbl">patients in the KDIGO blood-pressure audit</span></li>
-        <li class="stat rise" style="--d:8"><span class="num" data-count="134">134</span><span class="lbl">prescription audits a month at Manipal Hospitals</span></li>
+        <li class="stat rise" style="--d:8"><span class="num" data-count="134">134</span><span class="lbl">inpatient files and prescriptions audited a month at Manipal Hospitals</span></li>
       </ul>
       <ul class="toolstrip reveal" aria-label="Tools and standards">
         <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><span><span class="tname">Excel</span><span class="tsub">XLOOKUP, COUNTIF, PivotTables</span></span></li>
-        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span><span><span class="tname">SQL</span><span class="tsub">MySQL, Joins, PRR</span></span></li>
+        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></span><span><span class="tname">SQL</span><span class="tsub">MySQL, Joins, Counts</span></span></li>
         <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span><span class="tname">Python</span><span class="tsub">Pandas, NumPy, SciPy</span></span></li>
         <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></span><span><span class="tname">Power BI</span><span class="tsub">Safety &amp; KPI Dashboards</span></span></li>
         <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span><span class="tname">ICH-GCP</span><span class="tsub">E6(R3) &middot; Query Writing</span></span></li>
         <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span><span><span class="tname">21 CFR Part 11</span><span class="tsub">Electronic records &amp; ALCOA+</span></span></li>
-        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></span><span><span class="tname">CDISC</span><span class="tsub">Study Day, CDASH, SDTM</span></span></li>
+        <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg></span><span><span class="tname">CDISC</span><span class="tsub">Study Day, SDTM (foundational)</span></span></li>
         <li class="tool"><span class="tico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h6M9 11h4"/></svg></span><span><span class="tname">Lab Recon &amp; AE</span><span class="tsub">Edit checks, MedDRA (foundational)</span></span></li>
       </ul>
     </div>
@@ -1811,7 +1811,7 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
             <li style="--w:31.3%;--i:4"><div class="srow"><span class="sname">Missing in Vendor (EDC-only)</span><span class="sval">100</span></div><div class="track"><span class="fill"></span></div><p class="smeta">Excludes 18 true orphan EDC SubjectIDs counted above</p></li>
             <li style="--w:25.0%;--i:5"><div class="srow"><span class="sname">Lab date mismatches</span><span class="sval">80</span></div><div class="track"><span class="fill"></span></div><p class="smeta">After standardizing 680 text-stored lab collection dates</p></li>
           </ol>
-          <p class="note"><strong>Key real-world catches:</strong> Switching from a 4-part to a 3-part lab key exposed 61 conflicting duplicate results; a Creatinine mismatch (88 vs. 0.99) proved clinically identical across units (&micro;mol/L vs. mg/dL, &times; 88.4); and 18 true orphan labs were isolated after fixing 7 spacing/case mismatches; 680 text lab dates and 94 Creatinine values (umol/L to mg/dL) were harmonized before matching; and 24 DBP &gt; SBP cases excluded 17 Impossible SBP overlaps (20 seeded + 4 natural). Eleven representative demonstration queries (5 open, 3 closed, 3 answered) track status, priority, response, outcome, and aging via <code>TODAY()</code>. AE coding uses a simulated dictionary (not MedDRA).</p>
+          <p class="note"><strong>Key catches in the simulated data:</strong> Switching from a 4-part to a 3-part lab key exposed 61 conflicting duplicate results; a Creatinine mismatch (88 vs. 0.99) proved clinically identical across units (&micro;mol/L vs. mg/dL, &times; 88.4); and 18 true orphan labs were isolated after fixing 7 spacing/case mismatches; 680 text lab dates and 94 Creatinine values (umol/L to mg/dL) were harmonized before matching; and 24 DBP &gt; SBP cases excluded 17 Impossible SBP overlaps (20 seeded + 4 natural). Eleven representative demonstration queries (5 open, 3 closed, 3 answered) track status, priority, response, outcome, and aging via <code>TODAY()</code>. AE coding uses a simulated dictionary (not MedDRA).</p>
           <details class="how">
             <summary>How reconciliation &amp; Study Day logic were implemented <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div class="body">
@@ -1846,7 +1846,7 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
         <div class="sec-head-copy">
           <p class="eyebrow">Independent portfolio project &middot; FDA FAERS 2026 Q3</p>
           <h2>Metformin FAERS data cleaning and analysis</h2>
-          <p class="sub">Cleaned and validated 421,332 quarterly FDA Adverse Event Reporting System (FAERS) records in Python, keeping the latest version of each case, isolated 1,364 cases listing metformin as the primary suspect drug (<code>role_cod = PS</code>), stored relational tables in MySQL, and computed Proportional Reporting Ratios (PRR) via SQL to visualize safety signals in Power BI.</p>
+          <p class="sub">Cleaned and validated 421,332 quarterly FDA Adverse Event Reporting System (FAERS) records in Python, keeping the latest version of each case, isolated 1,364 cases listing metformin as the primary suspect drug (<code>role_cod = PS</code>), stored relational tables in MySQL, used SQL counts to calculate Proportional Reporting Ratios (PRR) in Excel, and visualized safety signals in Power BI.</p>
         </div>
         <svg class="sec-bg-art sig-bg mobile-motion" viewBox="0 0 360 160" aria-hidden="true">
           <line class="sig-sweep" x1="10" y1="115" x2="350" y2="115"/>
@@ -2310,7 +2310,7 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
 </main>
 
 <footer>
-  <div class="in foot mono"><span>Dr. Prajwal Acharya</span><span>Siddapura, Kundapura, Karnataka</span><span>Last updated 21 Dec 2026</span></div>
+  <div class="in foot mono"><span>Dr. Prajwal Acharya</span><span>Kundapura, Karnataka</span><span>Last updated 22 Dec 2026</span></div>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Dashboard screenshot, enlarged">
