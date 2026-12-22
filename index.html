@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Portfolio of Dr. Prajwal Acharya, Pharm.D graduate seeking entry-level Clinical Data Associate and Clinical Data Analyst roles. Excel CDM &amp; lab reconciliation (72,889 EDC records) and FDA FAERS metformin analysis.">
+<meta name="description" content="Portfolio of Dr. Prajwal Acharya, Pharm.D graduate seeking entry-level Clinical Data Associate and Clinical Data Analyst roles. Excel CDM &amp; lab reconciliation (72,889 EDC rows) and FDA FAERS metformin analysis.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dr. Prajwal Acharya | Clinical Data Associate &amp; Clinical Data Analyst">
 <meta property="og:description" content="Pharm.D graduate seeking entry-level Clinical Data Associate and Clinical Data Analyst roles. Excel CDM &amp; lab reconciliation (72,889 records) and FDA FAERS metformin signal analysis.">
@@ -1691,7 +1691,7 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
     <div class="in">
       <ul class="stats">
         <li class="stat rise" style="--d:5"><span class="num" data-count="421332">421,332</span><span class="lbl">FDA FAERS reports cleaned and analyzed</span></li>
-        <li class="stat rise" style="--d:6"><span class="num" data-count="72889">72,889</span><span class="lbl">EDC records validated &amp; lab-reconciled (simulated)</span></li>
+        <li class="stat rise" style="--d:6"><span class="num" data-count="72889">72,889</span><span class="lbl">EDC rows validated &amp; lab-reconciled (simulated)</span></li>
         <li class="stat rise" style="--d:7"><span class="num" data-count="130">130</span><span class="lbl">patients in the KDIGO blood-pressure audit</span></li>
         <li class="stat rise" style="--d:8"><span class="num" data-count="134">134</span><span class="lbl">prescription audits a month at Manipal Hospitals</span></li>
       </ul>
@@ -1715,7 +1715,7 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
         <div class="sec-head-copy">
           <p class="eyebrow">Independent portfolio project &middot; Simulated Clinical Trial</p>
           <h2>Clinical Data Management &amp; Lab Reconciliation</h2>
-          <p class="sub">Executed end-to-end clinical data cleaning, edit-check validation, external central-lab reconciliation, dictionary-based AE coding, query management, and KPI reporting across 72,889 EDC records (1,700 unique subjects, 24 active sites) in Microsoft Excel. Simulated training dataset; no real patient or sponsor data.</p>
+          <p class="sub">Executed end-to-end clinical data cleaning, edit-check validation, external central-lab reconciliation, dictionary-based AE coding, query management, and KPI reporting (49 live-formula metrics on Receipt) across 72,889 EDC rows vs. 56,612 vendor lab rows (1,700 unique subjects, 24 active sites) in Microsoft Excel 365/2021+. Simulated training dataset; no real patient, site, or sponsor data.</p>
         </div>
         <svg class="sec-bg-art skills-bg mobile-motion" viewBox="0 0 340 150" aria-hidden="true">
           <path class="audit-line" d="M 28,110 L 106,58 L 194,88 L 284,36"/>
@@ -1733,7 +1733,7 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
       <div class="reveal">
         <button class="shot" id="open-cdm-shot" type="button" aria-label="Enlarge the Excel CDM Study Dashboard screenshot">
           <span class="shot-bar mono"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Excel CDM dashboard &middot; simulated trial<span class="expand">Enlarge <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></span>
-          <img src="https://raw.githubusercontent.com/Prajwal-1205-code/cdm-lab-reconciliation-excel/main/dashboard.png" width="1800" height="960" alt="Excel Clinical Trial CDM Study Dashboard showing 1,700 unique subjects, 24 active sites, 72,889 total EDC records, 97.6% lab match rate, 100% AE coding rate, 3 open representative queries, top data quality issues, lab reconciliation mismatches, and query status." onerror="this.onerror=null;this.src='https://placehold.co/1800x960/EEF2F6/0F4C81?text=CDM+Study+Dashboard'">
+          <img src="https://raw.githubusercontent.com/Prajwal-1205-code/cdm-lab-reconciliation-excel/main/dashboard.png" width="1800" height="960" alt="Excel Clinical Trial CDM Study Dashboard showing 1,700 unique subjects, 24 active sites, 72,889 total EDC rows, 99.1% lab match rate, 100% AE coding rate, 5 open representative queries (11 total), top data quality issues, lab reconciliation mismatches, and query status." onerror="this.onerror=null;this.src='https://placehold.co/1800x960/EEF2F6/0F4C81?text=CDM+Study+Dashboard'">
         </button>
       </div>
 
@@ -1741,11 +1741,11 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
         <div class="panel flow-card reveal">
           <h3>Study scope &amp; validation summary</h3>
           <ol class="flowv">
-            <li><span class="n" data-count="72889">72,889</span><span class="l">total EDC records across Subjects, Visits, AE, and Labs</span></li>
+            <li><span class="n" data-count="72889">72,889</span><span class="l">total EDC rows across Subjects, Visits, AE, and Labs</span></li>
             <li><span class="n" data-count="1700">1,700</span><span class="l">unique subjects across 24 active sites (6 duplicates flagged)</span></li>
           </ol>
           <div class="minis">
-            <div class="mini"><span class="n">97.6%</span><span class="l">lab match rate (55,489 / 56,842)</span></div>
+            <div class="mini"><span class="n">99.1%</span><span class="l">lab match rate (56,104 / 56,622)</span></div>
             <div class="mini"><span class="n" data-count="270">270</span><span class="l">visit-window breaches (no Day 0)</span></div>
             <div class="mini warn"><span class="n" data-count="61">61</span><span class="l">conflicting lab dupes (220 total)</span></div>
             <div class="mini"><span class="n" data-count="3212">3,212</span><span class="l">AEs coded via dictionary</span></div>
@@ -1804,14 +1804,14 @@ footer { margin-top: var(--sec-gap); border-top: 1px solid var(--rule); }
         <div class="panel reveal">
           <h3>Discrepancy &amp; reconciliation highlights</h3>
           <ol class="signals" id="cdm-signals">
-            <li class="lead" style="--w:100%;--i:0"><div class="srow"><span class="sname">Lab date mismatches</span><span class="sval">760</span></div><div class="track"><span class="fill"></span></div><p class="smeta">EDC vs. central-lab vendor transfer <span class="flagchip mono">Top exception</span></p></li>
-            <li style="--w:62.5%;--i:1"><div class="srow"><span class="sname">Lab value mismatches</span><span class="sval">475</span></div><div class="track"><span class="fill"></span></div><p class="smeta">Includes unit-reporting gaps (e.g., mg/dL vs. &micro;mol/L)</p></li>
-            <li style="--w:35.5%;--i:2"><div class="srow"><span class="sname">Visits out of window</span><span class="sval">270</span></div><div class="track"><span class="fill"></span></div><p class="smeta">Flagged via CDISC Study Day (no Day 0) after fixing 133 text dates</p></li>
-            <li style="--w:28.9%;--i:3"><div class="srow"><span class="sname">Lab duplicate records</span><span class="sval">220</span></div><div class="track"><span class="fill"></span></div><p class="smeta">159 exact repeats + 61 conflicting duplicate values</p></li>
-            <li style="--w:15.5%;--i:4"><div class="srow"><span class="sname">Missing in Vendor (EDC-only)</span><span class="sval">118</span></div><div class="track"><span class="fill"></span></div><p class="smeta">Present in EDC (56,842 rows); absent from central-lab transfer</p></li>
-            <li style="--w:14.2%;--i:5"><div class="srow"><span class="sname">Missing in EDC (Vendor-only)</span><span class="sval">108</span></div><div class="track"><span class="fill"></span></div><p class="smeta">Present in central-lab transfer (56,612 rows); absent from EDC</p></li>
+            <li class="lead" style="--w:100%;--i:0"><div class="srow"><span class="sname">Lab value mismatches</span><span class="sval">320</span></div><div class="track"><span class="fill"></span></div><p class="smeta">120 true diffs + 160 blanks + 40 impossible values (post unit fix) <span class="flagchip mono">Top exception</span></p></li>
+            <li style="--w:84.4%;--i:1"><div class="srow"><span class="sname">Visits out of window</span><span class="sval">270</span></div><div class="track"><span class="fill"></span></div><p class="smeta">7,459 in window via CDISC no-Day-0 logic (133 text dates cleaned)</p></li>
+            <li style="--w:68.8%;--i:2"><div class="srow"><span class="sname">Lab duplicate records</span><span class="sval">220</span></div><div class="track"><span class="fill"></span></div><p class="smeta">159 exact repeats + 61 conflicts (excluded from match rate)</p></li>
+            <li style="--w:33.8%;--i:3"><div class="srow"><span class="sname">Missing in EDC (Vendor-only)</span><span class="sval">108</span></div><div class="track"><span class="fill"></span></div><p class="smeta">90 missing records + 18 orphan EDC SubjectIDs (vendor has valid ID)</p></li>
+            <li style="--w:31.3%;--i:4"><div class="srow"><span class="sname">Missing in Vendor (EDC-only)</span><span class="sval">100</span></div><div class="track"><span class="fill"></span></div><p class="smeta">Excludes 18 true orphan EDC SubjectIDs counted above</p></li>
+            <li style="--w:25.0%;--i:5"><div class="srow"><span class="sname">Lab date mismatches</span><span class="sval">80</span></div><div class="track"><span class="fill"></span></div><p class="smeta">After standardizing 680 text-stored lab collection dates</p></li>
           </ol>
-          <p class="note"><strong>Key real-world catches:</strong> Switching from a 4-part to a 3-part lab key exposed 61 conflicting duplicate results; a Creatinine mismatch (88 vs. 0.99) proved clinically identical across units (&micro;mol/L vs. mg/dL, &times; 88.4); and 18 true orphan labs were isolated after fixing 7 spacing/case mismatches. Three representative ICH-GCP E6(R3) queries (<em>Missing ICF Date</em>, <em>Orphan Lab</em>, <em>Lab Unit Mismatch</em>) were drafted with automated status and aging tracking.</p>
+          <p class="note"><strong>Key real-world catches:</strong> Switching from a 4-part to a 3-part lab key exposed 61 conflicting duplicate results; a Creatinine mismatch (88 vs. 0.99) proved clinically identical across units (&micro;mol/L vs. mg/dL, &times; 88.4); and 18 true orphan labs were isolated after fixing 7 spacing/case mismatches; 680 text lab dates and 94 Creatinine values (umol/L to mg/dL) were harmonized before matching; and 24 DBP &gt; SBP cases excluded 17 Impossible SBP overlaps (20 seeded + 4 natural). Eleven representative demonstration queries (5 open, 3 closed, 3 answered) track status, priority, response, outcome, and aging via <code>TODAY()</code>. AE coding uses a simulated dictionary (not MedDRA).</p>
           <details class="how">
             <summary>How reconciliation &amp; Study Day logic were implemented <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div class="body">
